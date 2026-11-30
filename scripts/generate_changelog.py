@@ -5,7 +5,6 @@ import argparse
 import re
 import subprocess
 import sys
-from typing import Any, cast
 
 # Noise filter — commits matching ANY pattern are silently dropped
 NOISE_PATTERNS = [
@@ -185,8 +184,8 @@ def main():
     except ValueError:
         total_raw = len(commit_lines)
 
-    buckets: dict[str, list[dict[str, Any]]] = {k: [] for k in CATEGORY_ORDER}
-    seen_items: dict[str, dict[str, Any]] = {}
+    buckets = {k: [] for k in CATEGORY_ORDER}
+    seen_items = {}
 
     for line in commit_lines:
         author = ""
@@ -216,7 +215,7 @@ def main():
         if any(re.search(p, msg) for p in NOISE_PATTERNS):
             continue
 
-        bucket_name = "other"
+        bucket = "other"
         display = msg
         is_break = False
 
@@ -233,9 +232,9 @@ def main():
             desc = conv_match.group(4).strip()
 
             if raw_scope and raw_scope in SCOPE_MAP:
-                bucket_name = SCOPE_MAP[raw_scope]
+                bucket = SCOPE_MAP[raw_scope]
             elif raw_type in TYPE_MAP:
-                bucket_name = TYPE_MAP[raw_type]
+                bucket = TYPE_MAP[raw_type]
 
             desc_cap = desc[0].upper() + desc[1:] if desc else desc
             display = f"**{raw_scope}:** {desc_cap}" if raw_scope else desc_cap
@@ -246,7 +245,7 @@ def main():
                 w in msg_lower
                 for w in ["general fix", "small fix", "bug fix", "fixes", "fixed"]
             ) or re.search(r"\bfix(es|ed)?\b", msg_lower):
-                bucket_name = "fix"
+                bucket = "fix"
             elif any(
                 w in msg_lower
                 for w in [
@@ -260,7 +259,7 @@ def main():
                     "changelog",
                 ]
             ):
-                bucket_name = "ci"
+                bucket = "ci"
             elif any(
                 w in msg_lower
                 for w in [
@@ -271,7 +270,7 @@ def main():
                     "upgrade dep",
                 ]
             ):
-                bucket_name = "chore"
+                bucket = "chore"
             elif any(
                 w in msg_lower
                 for w in [
@@ -283,13 +282,13 @@ def main():
                     "introduce",
                 ]
             ) or msg_lower.startswith(("add ", "adds ", "expose ", "exposed ")):
-                bucket_name = "feat"
+                bucket = "feat"
             elif any(
                 w in msg_lower for w in ["security", "vulnerability", "cve", "auth"]
             ):
-                bucket_name = "security"
+                bucket = "security"
             elif any(w in msg_lower for w in ["perf", "speed", "faster", "optim"]):
-                bucket_name = "perf"
+                bucket = "perf"
             elif (
                 "refactor" in msg_lower
                 or "cleanup" in msg_lower
@@ -299,11 +298,11 @@ def main():
                     ("filter ", "use ", "remove ", "avoid ", "robust ")
                 )
             ):
-                bucket_name = "refactor"
+                bucket = "refactor"
             elif any(w in msg_lower for w in ["doc", "readme", "wiki", "guide"]):
-                bucket_name = "docs"
+                bucket = "docs"
             elif any(w in msg_lower for w in ["test", "spec", "unit test"]):
-                bucket_name = "test"
+                bucket = "test"
             elif any(
                 w in msg_lower
                 for w in [
@@ -317,7 +316,7 @@ def main():
                     "lang",
                 ]
             ):
-                bucket_name = "ui"
+                bucket = "ui"
 
         norm_key = get_norm_key(display)
 
@@ -344,7 +343,7 @@ def main():
 
         item = {"display": display, "hashes": [commit_hash] if commit_hash else []}
         seen_items[norm_key] = item
-        buckets[bucket_name].append(item)
+        buckets[bucket].append(item)
 
     out = []
     has_any = False
@@ -359,10 +358,7 @@ def main():
         out.append(">")
         for item in buckets["breaking"]:
             formatted = get_formatted_item(
-                cast(str, item["display"]),
-                cast(list, item["hashes"]),
-                repo,
-                commit_authors,
+                item["display"], item["hashes"], repo, commit_authors
             )
             out.append(f"> - {formatted}")
         out.append("")
@@ -370,47 +366,38 @@ def main():
     for key in CATEGORY_ORDER:
         if key == "breaking":
             continue
-        bucket_list: list[dict[str, Any]] = buckets[key]
-        if not bucket_list:
+        bucket = buckets[key]
+        if not bucket:
             continue
         has_any = True
 
         out.append(f"### {CATEGORY_EMOJI[key]}")
         out.append("")
 
-        collapse = (len(bucket_list) > MAX_PER_SECTION) and (key not in NEVER_COLLAPSE)
+        collapse = (len(bucket) > MAX_PER_SECTION) and (key not in NEVER_COLLAPSE)
 
         if collapse:
             for i in range(MAX_PER_SECTION):
                 formatted = get_formatted_item(
-                    cast(str, bucket_list[i]["display"]),
-                    cast(list, bucket_list[i]["hashes"]),
-                    repo,
-                    commit_authors,
+                    bucket[i]["display"], bucket[i]["hashes"], repo, commit_authors
                 )
                 out.append(f"- {formatted}")
-            remaining = len(bucket_list) - MAX_PER_SECTION
+            remaining = len(bucket) - MAX_PER_SECTION
             out.append("")
             out.append("<details>")
             out.append(f"<summary>Show {remaining} more changes…</summary>")
             out.append("")
-            for i in range(MAX_PER_SECTION, len(bucket_list)):
+            for i in range(MAX_PER_SECTION, len(bucket)):
                 formatted = get_formatted_item(
-                    cast(str, bucket_list[i]["display"]),
-                    cast(list, bucket_list[i]["hashes"]),
-                    repo,
-                    commit_authors,
+                    bucket[i]["display"], bucket[i]["hashes"], repo, commit_authors
                 )
                 out.append(f"- {formatted}")
             out.append("")
             out.append("</details>")
         else:
-            for item in bucket_list:
+            for item in bucket:
                 formatted = get_formatted_item(
-                    cast(str, item["display"]),
-                    cast(list, item["hashes"]),
-                    repo,
-                    commit_authors,
+                    item["display"], item["hashes"], repo, commit_authors
                 )
                 out.append(f"- {formatted}")
         out.append("")
@@ -432,7 +419,7 @@ def main():
     else:
         out.append(f"*Changelog generated from `{range_str}`.*")
 
-    cast(Any, sys.stdout).reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(out))
 
 
