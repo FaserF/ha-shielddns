@@ -2,7 +2,8 @@
   "domain": "shielddns",
   "name": "ShieldDNS",
   "categories": [
-    "computers_network"
+    "computers_network.routers_network",
+    "security_safety"
   ],
   "codeowners": [
     "@FaserF"

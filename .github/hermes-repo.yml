@@ -1,5 +1,11 @@
 # Hermes Fleet Configuration
 type: ha-integration
+
+ha_integration:
+  domain: shielddns
+  categories:
+    - computers_network.routers_network
+    - security_safety
 profile: full
 openhands:
   enabled: true
