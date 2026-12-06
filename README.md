@@ -1,11 +1,11 @@
-﻿# <img src="custom_components/shielddns/brand/logo.png" height="50"> ShieldDNS for Home Assistant
+﻿# <img alt="ShieldDNS Logo" src="custom_components/shielddns/brand/logo.png" height="50"> ShieldDNS for Home Assistant
 
 <!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-shielddns.svg?style=flat-square)](https://github.com/FaserF/ha-shielddns/releases)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-shielddns/latest/shielddns.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-shielddns/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-shielddns.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
-[![CI Orchestrator](https://github.com/FaserF/ha-shielddns/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-shielddns/actions/workflows/ci-orchestrator.yml)
+[![CI](https://github.com/FaserF/ha-shielddns/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-shielddns/actions/workflows/ci.yml)
 [![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen.svg?style=flat-square)](https://renovatebot.com)
 <!-- ha-marketplace:exclude-end -->
 
@@ -21,6 +21,7 @@ Monitor and manage your privately hosted [ShieldDNS](https://github.com/FaserF/S
 [![Open your Home Assistant instance and open the repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FaserF&repository=ha-shielddns&category=integration)
 
 ### Why use this integration?
+
 ShieldDNS provides high-performance encrypted DoH/DoT DNS resolution with powerful ad and malware blocking. This integration provides **native monitoring** via the ShieldDNS API, allowing you to track daily queries, view how many ads were blocked, and control the entire protection mechanism (On/Off) instantly from your Home Assistant dashboard.
 
 No manual script-polling or complex setup is required — everything is handled via a modern, auto-discovering Config Flow.
@@ -75,9 +76,8 @@ No manual script-polling or complex setup is required — everything is handled 
 
 | Device / Service | Integration Use Case | Link |
 | :--- | :--- | :--- |
-| **OpenWrt-compatible Wi-Fi 6/7 Routers & Gateways** | Native Ubus/RPC, WireGuard, SQM & presence detection in Home Assistant | [Official Device Page →](https://fabiseitz.de/go/ha-router) |
+| **OpenWrt-compatible Wi-Fi 6/7 Routers & Gateways** | Native Ubus/RPC, WireGuard, SQM & presence detection in Home Assistant | [Official Device Page →](https://github.com/FaserF/ha-openwrt) |
 | **Home Assistant Green / Yellow Hub** | Dedicated, power-efficient 24/7 smart home appliance | [Official Device Page →](https://fabiseitz.de/go/ha-hardware) |
-
 
 <!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
@@ -100,6 +100,7 @@ No manual script-polling or complex setup is required — everything is handled 
 ## ⚙️ Configuration
 
 ### 1. ShieldDNS API Token Setup (Required)
+
 The integration requires an API Token to communicate with your ShieldDNS instance securely.
 
 1. Open the ShieldDNS Web UI and navigate to **Settings** > **API Keys**.
@@ -112,6 +113,7 @@ The integration requires an API Token to communicate with your ShieldDNS instanc
 4. Note down the generated API Token.
 
 ### 2. Home Assistant Integration Setup
+
 1. Go to **Settings > Devices & Services**.
 2. Click **Add Integration** and search for **ShieldDNS**.
 3. Enter the following details:
@@ -128,6 +130,7 @@ The integration requires an API Token to communicate with your ShieldDNS instanc
 The integration provides the following entities to monitor and control your DNS network:
 
 ### Sensors
+
 - **Total Queries Today**: Absolute count of all DNS requests processed today.
 - **Blocked Queries Today**: Absolute count of requests blocked by your filter lists.
 - **Block Percentage**: The percentage of today's total traffic that was blocked.
@@ -144,22 +147,27 @@ The integration provides the following entities to monitor and control your DNS 
 - **System Uptime**: The duration since the ShieldDNS service was last started.
 
 ### Binary Sensors
+
 - **Abuse Protection Active**: On if any client is currently blocked due to malicious behavior patterns.
 - **DNS Server Health**: On if the CoreDNS engine is healthy and responding to queries.
 
 ### Update
+
 - **ShieldDNS Update**: Monitor and trigger updates for the ShieldDNS core application.
 
 ### Switch
+
 - **Global Filtering**: Turn this off to temporarily disable all ad-blocking and filtering. Turn it back on to resume normal protection.
 
 ### Button
+
 - **Refresh Blocklists**: Fetch the latest updates for all subscribed filter lists.
 - **Reload Filters & DNS**: Performs a full sync of configuration and restarts the DNS engine.
 - **Recheck Upstreams**: Triggers a manual health and latency check for configured upstream servers.
 - **Clear Query Logs**: Deletes all recorded DNS query history from the database.
 
 ### Services
+
 - **`shielddns.block_domain`**: Instantly add a domain to the blocklist.
 - **`shielddns.allow_domain`**: Instantly add a domain to the allowlist.
 - **`shielddns.remove_rule`**: Remove a domain rule from both lists.
@@ -196,6 +204,7 @@ action:
     target:
       entity_id: input_boolean.bypass_gaming_pc
 ```
+
 </details>
 
 <details>
@@ -218,6 +227,7 @@ action:
       data:
         clickAction: "/config/devices/dashboard"
 ```
+
 </details>
 
 <details>
@@ -240,6 +250,7 @@ action:
       ip: "192.168.1.135"
       block: "{{ trigger.id == 'night' }}"
 ```
+
 </details>
 
 <details>
@@ -260,6 +271,7 @@ action:
       title: "🚀 Update Available: ShieldDNS"
       message: "A new version ({{ state_attr('update.shielddns_update', 'latest_version') }}) is available. Current: {{ state_attr('update.shielddns_update', 'installed_version') }}"
 ```
+
 </details>
 
 <details>
@@ -283,6 +295,7 @@ action:
     target:
       entity_id: switch.shielddns_global_filtering
 ```
+
 </details>
 
 <details>
@@ -304,15 +317,18 @@ action:
     data:
       domain: "roblox.com"
 ```
+
 </details>
 
 ## ❓ Troubleshooting & FAQ
 
 ### "Failed to connect" during setup
+
 - Double-check your **Host** and **Port**. If your ShieldDNS is behind a reverse proxy, ensure the port matches the external proxy port.
 - Ensure the **API Token** was copied correctly and hasn't been revoked.
 
 ### The Global Filtering switch turns back on/off immediately after I click it
+
 - This usually indicates a permissions issue. Ensure your API Token has the `write:filtering` permission to toggle state modifications.
 
 ## 🧑‍💻 Development
@@ -329,4 +345,5 @@ ruff check .
 ```
 
 ## 📄 License
+
 MIT License. See [LICENSE](LICENSE) for details.
