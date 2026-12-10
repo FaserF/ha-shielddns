@@ -32,6 +32,21 @@ from .const import (
 )
 
 
+def _extract_addon_slug_from_unique_id(unique_id: str) -> str | None:
+    """Extract addon slug if unique_id represents a local ShieldDNS add-on."""
+    for base in ("shielddns-edge", "shielddns"):
+        if unique_id == base or unique_id.endswith(f"_{base}"):
+            return unique_id
+        marker = f"_{base}_"
+        if marker in unique_id:
+            prefix, suffix = unique_id.split(marker, 1)
+            if suffix.isdigit():
+                return f"{prefix}_{base}"
+        if unique_id.startswith(f"{base}_") and unique_id[len(base) + 1 :].isdigit():
+            return base
+    return None
+
+
 async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> dict[str, Any]:
     """Validate the user input allows us to connect."""
     session = async_get_clientsession(hass)
@@ -137,7 +152,17 @@ class ShieldDNSConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore
         self._port = port
 
         discovery_uuid = getattr(discovery_info, "uuid", None)
-        # Abort if already configured for this addon (including legacy port-suffixed unique_ids)
+        installed_slugs: set[str] | None = None
+        try:
+            from homeassistant.components.hassio import get_supervisor_client
+
+            supervisor = get_supervisor_client(self.hass)
+            addons = await supervisor.addons.list()
+            installed_slugs = {a.slug for a in addons}
+        except Exception as err:  # pylint: disable=broad-except
+            LOGGER.debug("Could not list installed addons during discovery: %s", err)
+
+        # Abort if already configured for this addon (including legacy/migrated slugs)
         for entry in self._async_current_entries():
             entry_host = entry.data.get(CONF_HOST, "")
             entry_unique_id = entry.unique_id or ""
@@ -149,6 +174,12 @@ class ShieldDNSConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore
             uuid_matched = bool(
                 discovery_uuid
                 and any(getattr(k, "key", None) == discovery_uuid for k in hassio_keys)
+            )
+            entry_addon_slug = _extract_addon_slug_from_unique_id(entry_unique_id)
+            migrated_addon = bool(
+                entry_addon_slug
+                and entry_addon_slug != matched_slug
+                and (installed_slugs is None or entry_addon_slug not in installed_slugs)
             )
             if (
                 entry_unique_id == matched_slug
@@ -163,13 +194,23 @@ class ShieldDNSConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore
                     matched_slug,
                 )
                 or uuid_matched
+                or migrated_addon
             ):
-                if not entry_unique_id or entry_unique_id.startswith(
-                    f"{matched_slug}_"
+                if (
+                    not entry_unique_id
+                    or entry_unique_id.startswith(f"{matched_slug}_")
+                    or migrated_addon
                 ):
-                    self.hass.config_entries.async_update_entry(
-                        entry, unique_id=matched_slug
-                    )
+                    updates: dict[str, Any] = {"unique_id": matched_slug}
+                    if entry_addon_slug:
+                        old_host = entry_addon_slug.replace("_", "-")
+                        if entry_host in (
+                            old_host,
+                            f"{old_host}.local.hass.io",
+                            entry_addon_slug,
+                        ):
+                            updates["data"] = {**entry.data, CONF_HOST: host}
+                    self.hass.config_entries.async_update_entry(entry, **updates)
                 return self.async_abort(reason="already_configured")
 
         await self.async_set_unique_id(matched_slug)

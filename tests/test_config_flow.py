@@ -244,3 +244,58 @@ async def test_client_defaults_and_base_url() -> None:
     client = ShieldDNSApiClient("example.local", 443, "tok", session)
     assert client._timeout == 30
     assert client._base_url == "https://example.local:443/api"
+
+
+async def test_hassio_discovery_migrates_replaced_repo_slug(
+    hass: HomeAssistant,
+) -> None:
+    """Test supervisor discovery migrates an existing addon entry when repo slug changed."""
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.shielddns.config_flow import ShieldDNSConfigFlow
+
+    existing = MockConfigEntry(
+        domain=DOMAIN,
+        data={
+            CONF_HOST: "shieldha.tailnet.fabiseitz.de",
+            CONF_PORT: 443,
+            CONF_TOKEN: "tok",
+        },
+        entry_id="existing_addon_entry",
+    )
+    object.__setattr__(existing, "unique_id", "edfe50eb_shielddns")
+    existing.add_to_hass(hass)
+    hass.config_entries.async_entries = lambda domain=None, include_ignore=None: [
+        existing
+    ]
+
+    mock_supervisor = MagicMock()
+    mock_supervisor.addons.list = AsyncMock(
+        return_value=[SimpleNamespace(slug="605cee21_shielddns")]
+    )
+
+    flow = ShieldDNSConfigFlow()
+    flow.hass = hass
+    flow.context = {"source": config_entries.SOURCE_HASSIO}
+
+    discovery_info = SimpleNamespace(slug="605cee21_shielddns", uuid="new-uuid")
+    with (
+        patch(
+            "homeassistant.components.hassio.AddonManager.async_get_addon_info",
+            return_value=SimpleNamespace(options={"doh_port": 443}),
+        ),
+        patch(
+            "homeassistant.components.hassio.get_supervisor_client",
+            return_value=mock_supervisor,
+        ),
+    ):
+        result = await flow.async_step_hassio(discovery_info)  # type: ignore[arg-type]
+
+    assert result["type"] == FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    hass.config_entries.async_update_entry.assert_called_once_with(
+        existing, unique_id="605cee21_shielddns"
+    )
