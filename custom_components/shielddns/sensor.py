@@ -274,6 +274,42 @@ SENSORS: tuple[ShieldDNSSensorEntityDescription, ...] = (
         required_version="1.10.0",
         value_fn=lambda data: len(data.get("cluster", {}).get("replicas", [])),
     ),
+    ShieldDNSSensorEntityDescription(
+        key="enabled_apps_count",
+        name="Enabled Control Center Apps",
+        translation_key="enabled_apps_count",
+        icon="mdi:apps",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: len(
+            data.get("apps_status", {}).get("enabled_apps", ["shielddns"])
+        ),
+    ),
+    ShieldDNSSensorEntityDescription(
+        key="topology_nodes_count",
+        name="Unified Topology Nodes",
+        translation_key="topology_nodes_count",
+        icon="mdi:graph-outline",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: len(data.get("topology", {}).get("nodes", [])),
+    ),
+    ShieldDNSSensorEntityDescription(
+        key="topology_links_count",
+        name="Unified Topology Links",
+        translation_key="topology_links_count",
+        icon="mdi:vector-polyline",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: len(data.get("topology", {}).get("edges", [])),
+    ),
+    ShieldDNSSensorEntityDescription(
+        key="netui_audit_findings",
+        name="NetUI Security Audit Findings",
+        translation_key="netui_audit_findings",
+        icon="mdi:shield-search",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: data.get("netui", {}).get("audit_findings_count", 0),
+    ),
 )
 
 

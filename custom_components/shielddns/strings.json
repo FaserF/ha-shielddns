@@ -111,6 +111,18 @@
       },
       "cluster_replicas": {
         "name": "Connected Replicas"
+      },
+      "enabled_apps_count": {
+        "name": "Enabled Control Center Apps"
+      },
+      "topology_nodes_count": {
+        "name": "Unified Topology Nodes"
+      },
+      "topology_links_count": {
+        "name": "Unified Topology Links"
+      },
+      "netui_audit_findings": {
+        "name": "NetUI Security Audit Findings"
       }
     },
     "binary_sensor": {
@@ -128,6 +140,15 @@
       },
       "cluster_failover_mode": {
         "name": "Cluster Failover Mode"
+      },
+      "openwrt_integration_enabled": {
+        "name": "OpenWrt App Integrated"
+      },
+      "fritzbox_integration_enabled": {
+        "name": "Fritz!Box App Integrated"
+      },
+      "netui_rollback_pending": {
+        "name": "NetUI 30s Safety Rollback Active"
       }
     },
     "switch": {
@@ -150,6 +171,12 @@
       },
       "cluster_sync": {
         "name": "Sync Cluster Config"
+      },
+      "netui_confirm_tx": {
+        "name": "Confirm NetUI Rollback Guard"
+      },
+      "netui_revert_tx": {
+        "name": "Revert NetUI Rollback Guard"
       }
     },
     "update": {

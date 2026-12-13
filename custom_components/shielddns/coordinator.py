@@ -67,6 +67,8 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             top_blocked_task = self.client.get_top_blocked()
             top_clients_task = self.client.get_top_clients()
             cluster_task = self.client.get_cluster_status()
+            apps_task = self.client.get_apps_status()
+            topology_task = self.client.get_unified_topology()
 
             results = await asyncio.gather(
                 stats_task,
@@ -75,17 +77,49 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 top_blocked_task,
                 top_clients_task,
                 cluster_task,
+                apps_task,
+                topology_task,
                 return_exceptions=True,
             )
 
-            stats, filtering_status, clients, top_blocked, top_clients, cluster = (
-                results
-            )
+            (
+                stats,
+                filtering_status,
+                clients,
+                top_blocked,
+                top_clients,
+                cluster,
+                apps_status,
+                topology,
+            ) = results
 
             if isinstance(stats, Exception):
                 raise stats
             if isinstance(filtering_status, Exception):
                 raise filtering_status
+
+            apps_dict = (
+                apps_status
+                if not isinstance(apps_status, Exception)
+                and isinstance(apps_status, dict)
+                else {}
+            )
+            netui_summary: dict[str, Any] = {}
+            if "openwrt" in apps_dict.get("enabled_apps", []):
+                try:
+                    ow = await self.client.get_openwrt_netui_status()
+                    if isinstance(ow, dict):
+                        findings = [
+                            f
+                            for f in ow.get("audit_findings", [])
+                            if not f.get("fixed", False)
+                        ]
+                        netui_summary = {
+                            "audit_findings_count": len(findings),
+                            "pending_tx": ow.get("pending_tx"),
+                        }
+                except ShieldDNSApiClientError:
+                    netui_summary = {}
 
             data = {
                 "stats": stats,
@@ -102,6 +136,11 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "top_clients": top_clients
                 if not isinstance(top_clients, Exception) and top_clients
                 else [],
+                "apps_status": apps_dict,
+                "topology": topology
+                if not isinstance(topology, Exception) and isinstance(topology, dict)
+                else {},
+                "netui": netui_summary,
             }
             LOGGER.debug("ShieldDNS data update: %s", data)
             return data

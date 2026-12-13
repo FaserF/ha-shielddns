@@ -25,6 +25,8 @@ async def async_setup_entry(
             ShieldDNSClearLogsButton(coordinator, entry.entry_id),
             ShieldDNSRecheckUpstreamsButton(coordinator, entry.entry_id),
             ShieldDNSClusterSyncButton(coordinator, entry.entry_id),
+            ShieldDNSNetUIConfirmButton(coordinator, entry.entry_id),
+            ShieldDNSNetUIRevertButton(coordinator, entry.entry_id),
         ]
     )
 
@@ -135,4 +137,46 @@ class ShieldDNSClusterSyncButton(ShieldDNSEntity, ButtonEntity):
     async def async_press(self) -> None:
         """Press the button."""
         await self.coordinator.client.trigger_cluster_sync()
+        await self.coordinator.async_request_refresh()
+
+
+class ShieldDNSNetUIConfirmButton(ShieldDNSEntity, ButtonEntity):
+    """Confirm a pending NetUI 30s safety rollback transaction."""
+
+    _attr_translation_key = "netui_confirm_tx"
+    _attr_icon = "mdi:shield-check"
+
+    def __init__(
+        self,
+        coordinator: ShieldDNSDataUpdateCoordinator,
+        entry_id: str,
+    ) -> None:
+        """Initialize."""
+        super().__init__(coordinator, entry_id)
+        self._attr_unique_id = f"{entry_id}_netui_confirm_tx"
+
+    async def async_press(self) -> None:
+        """Press the button."""
+        await self.coordinator.client.confirm_openwrt_tx()
+        await self.coordinator.async_request_refresh()
+
+
+class ShieldDNSNetUIRevertButton(ShieldDNSEntity, ButtonEntity):
+    """Revert a pending NetUI 30s safety rollback transaction."""
+
+    _attr_translation_key = "netui_revert_tx"
+    _attr_icon = "mdi:shield-refresh"
+
+    def __init__(
+        self,
+        coordinator: ShieldDNSDataUpdateCoordinator,
+        entry_id: str,
+    ) -> None:
+        """Initialize."""
+        super().__init__(coordinator, entry_id)
+        self._attr_unique_id = f"{entry_id}_netui_revert_tx"
+
+    async def async_press(self) -> None:
+        """Press the button."""
+        await self.coordinator.client.revert_openwrt_tx()
         await self.coordinator.async_request_refresh()

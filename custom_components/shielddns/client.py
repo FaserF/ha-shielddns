@@ -234,3 +234,23 @@ class ShieldDNSApiClient:
         return await self._api_wrapper(
             "DELETE", f"{self._base_url}/routing/rules?match={match}"
         )
+
+    async def get_apps_status(self) -> dict[str, Any]:
+        """Get enabled ShieldDNS Control Center apps and refresh settings."""
+        return await self._api_wrapper("GET", f"{self._base_url}/apps/status")
+
+    async def get_unified_topology(self) -> dict[str, Any]:
+        """Get cross-app merged entity topology."""
+        return await self._api_wrapper("GET", f"{self._base_url}/topology")
+
+    async def get_openwrt_netui_status(self) -> dict[str, Any]:
+        """Get NetUI audit findings and pending rollback transaction state."""
+        return await self._api_wrapper("GET", f"{self._base_url}/openwrt/overview")
+
+    async def confirm_openwrt_tx(self) -> dict[str, Any]:
+        """Confirm pending NetUI 30s safety rollback transaction."""
+        return await self._api_wrapper("POST", f"{self._base_url}/openwrt/confirm")
+
+    async def revert_openwrt_tx(self) -> dict[str, Any]:
+        """Revert pending NetUI 30s safety rollback transaction."""
+        return await self._api_wrapper("POST", f"{self._base_url}/openwrt/revert")

@@ -69,6 +69,28 @@ BINARY_SENSORS: tuple[ShieldDNSBinarySensorEntityDescription, ...] = (
         required_version="1.10.0",
         is_on_fn=lambda data: data.get("cluster", {}).get("failover_mode", False),
     ),
+    ShieldDNSBinarySensorEntityDescription(
+        key="openwrt_integration_enabled",
+        translation_key="openwrt_integration_enabled",
+        device_class=BinarySensorDeviceClass.CONNECTIVITY,
+        is_on_fn=lambda data: (
+            "openwrt" in data.get("apps_status", {}).get("enabled_apps", [])
+        ),
+    ),
+    ShieldDNSBinarySensorEntityDescription(
+        key="fritzbox_integration_enabled",
+        translation_key="fritzbox_integration_enabled",
+        device_class=BinarySensorDeviceClass.CONNECTIVITY,
+        is_on_fn=lambda data: (
+            "fritzbox" in data.get("apps_status", {}).get("enabled_apps", [])
+        ),
+    ),
+    ShieldDNSBinarySensorEntityDescription(
+        key="netui_rollback_pending",
+        translation_key="netui_rollback_pending",
+        device_class=BinarySensorDeviceClass.SAFETY,
+        is_on_fn=lambda data: bool(data.get("netui", {}).get("pending_tx")),
+    ),
 )
 
 
