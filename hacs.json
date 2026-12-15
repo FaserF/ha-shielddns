@@ -2,5 +2,6 @@
   "name": "ShieldDNS",
   "render_readme": true,
   "zip_release": true,
-  "filename": "shielddns.zip"
+  "filename": "shielddns.zip",
+  "homeassistant": "2026.12.0"
 }
