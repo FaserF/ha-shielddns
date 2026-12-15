@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
-    UpdateFailedUnreachable,
+    UpdateFailed,
 )
 
 from .client import (
@@ -152,6 +152,6 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 f"Authentication failed for {self.host}:{self.port}: {exception}"
             ) from exception
         except ShieldDNSApiClientError as exception:
-            raise UpdateFailedUnreachable(
+            raise UpdateFailed(
                 f"Error communicating with API ({self.host}:{self.port}): {exception}"
             ) from exception
