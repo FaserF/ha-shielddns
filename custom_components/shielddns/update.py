@@ -11,6 +11,7 @@ from homeassistant.components.update import (
     UpdateDeviceClass,
     UpdateEntity,
     UpdateEntityDescription,
+    UpdateEntityFeature,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -19,6 +20,11 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .coordinator import ShieldDNSDataUpdateCoordinator
 from .entity import ShieldDNSEntity
+from .update_base import (
+    FaserFUpdateEntityMixin,
+    clamp_latest_version,
+    format_fallback_release_notes,
+)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -66,11 +72,11 @@ async def async_setup_entry(
     )
 
 
-class ShieldDNSUpdateEntity(ShieldDNSEntity, UpdateEntity):
+class ShieldDNSUpdateEntity(FaserFUpdateEntityMixin, ShieldDNSEntity, UpdateEntity):
     """Representation of a ShieldDNS update entity."""
 
     entity_description: ShieldDNSUpdateEntityDescription
-    _attr_release_url = "https://github.com/FaserF/ShieldDNS/releases"
+    _attr_supported_features = UpdateEntityFeature.RELEASE_NOTES
 
     def __init__(
         self,
@@ -92,7 +98,26 @@ class ShieldDNSUpdateEntity(ShieldDNSEntity, UpdateEntity):
 
     @property
     def latest_version(self) -> str | None:
-        """Return the latest version."""
+        """Return the latest version, clamped to installed_version if installed is newer."""
         if not self.coordinator.data:
             return None
-        return self.entity_description.latest_version_fn(self.coordinator.data)
+        latest = self.entity_description.latest_version_fn(self.coordinator.data)
+        return clamp_latest_version(latest, self.installed_version)
+
+    @property
+    def release_url(self) -> str | None:
+        """Return the GitHub release URL for the latest version."""
+        ver = self.latest_version
+        if ver:
+            tag = ver if ver.startswith("v") else f"v{ver}"
+            return f"https://github.com/FaserF/ShieldDNS/releases/tag/{tag}"
+        return "https://github.com/FaserF/ShieldDNS/releases"
+
+    async def async_release_notes(self) -> str | None:
+        """Return markdown release notes link for ShieldDNS."""
+        return format_fallback_release_notes(
+            "ShieldDNS",
+            self.installed_version,
+            self.latest_version,
+            self.release_url,
+        )
