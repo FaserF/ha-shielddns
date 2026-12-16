@@ -48,6 +48,9 @@
       "already_configured": "Gerät ist bereits konfiguriert",
       "not_supported": "Gerät wird nicht unterstützt",
       "reconfigure_successful": "Neukonfiguration war erfolgreich"
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   },
   "options": {
