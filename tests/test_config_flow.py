@@ -45,6 +45,10 @@ async def test_form(hass: HomeAssistant) -> None:
         )
         await hass.async_block_till_done()
 
+    if result2.get("step_id") == "privacy":
+        result2 = await hass.config_entries.flow.async_configure(
+            result2["flow_id"], {"privacy_accepted": True}
+        )
     assert result2["type"] == FlowResultType.CREATE_ENTRY
     assert result2["title"] == "ShieldDNS (192.168.1.100)"
     assert result2["data"] == {

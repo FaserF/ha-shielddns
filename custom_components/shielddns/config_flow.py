@@ -5,7 +5,6 @@ from typing import Any, cast
 import voluptuous as vol
 from homeassistant.config_entries import (
     ConfigEntry,
-    ConfigFlow,
     ConfigFlowResult,
     OptionsFlow,
 )
@@ -18,6 +17,7 @@ from .client import (
     ShieldDNSApiClientAuthenticationError,
     ShieldDNSApiClientCommunicationError,
 )
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_HOST,
     CONF_PORT,
@@ -64,7 +64,7 @@ async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> dict[str,
     return {"title": f"ShieldDNS ({data[CONF_HOST]})"}
 
 
-class ShieldDNSConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore
+class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
     """Handle a config flow for ShieldDNS."""
 
     VERSION = 1
@@ -96,7 +96,7 @@ class ShieldDNSConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore
             except Exception:  # pylint: disable=broad-except
                 errors["base"] = "unknown"
             else:
-                return self.async_create_entry(title=info["title"], data=user_input)
+                return await self.async_finish_with_privacy(title=info["title"], data=user_input)
 
         return self.async_show_form(
             step_id="user",
@@ -237,7 +237,7 @@ class ShieldDNSConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore
             except Exception:
                 errors["base"] = "unknown"
             else:
-                return self.async_create_entry(title=info["title"], data=user_input)
+                return await self.async_finish_with_privacy(title=info["title"], data=user_input)
 
         return self.async_show_form(
             step_id="hassio_confirm",
@@ -319,7 +319,7 @@ class ShieldDNSConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore
         return ShieldDNSOptionsFlowHandler()
 
 
-class ShieldDNSOptionsFlowHandler(OptionsFlow):
+class ShieldDNSOptionsFlowHandler(BaseOptionsFlow):
     """Handle an options flow for ShieldDNS."""
 
     async def async_step_init(
