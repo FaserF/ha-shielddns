@@ -13,7 +13,9 @@
     "network"
   ],
   "dependencies": [
-    "hassio"
+    "hassio",
+    "http",
+    "panel_custom"
   ],
   "documentation": "https://github.com/FaserF/ha-shielddns",
   "integration_type": "device",

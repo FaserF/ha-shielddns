@@ -35,3 +35,4 @@ dist/
 out.txt
 
 *.pyc
+node_modules/
