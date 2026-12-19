@@ -108,7 +108,14 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 else {}
             )
             netui_summary: dict[str, Any] = {}
-            if "openwrt" in apps_dict.get("enabled_apps", []):
+            ow_cfg = (
+                apps_dict.get("openwrt", {})
+                if isinstance(apps_dict.get("openwrt"), dict)
+                else {}
+            )
+            if "openwrt" in apps_dict.get("enabled_apps", []) and ow_cfg.get(
+                "has_credentials"
+            ):
                 try:
                     ow = await self.client.get_openwrt_netui_status()
                     if isinstance(ow, dict):
@@ -121,7 +128,8 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                             "audit_findings_count": len(findings),
                             "pending_tx": ow.get("pending_tx"),
                         }
-                except ShieldDNSApiClientError:
+                except ShieldDNSApiClientError as err:
+                    LOGGER.debug("OpenWrt NetUI status fetch skipped: %s", err)
                     netui_summary = {}
 
             data = {
