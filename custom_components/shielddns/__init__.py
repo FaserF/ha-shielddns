@@ -1,5 +1,7 @@
 """The ShieldDNS integration."""
 
+import asyncio
+import logging
 from typing import Any, cast
 
 import voluptuous as vol
@@ -21,6 +23,8 @@ from .const import (
     DOMAIN,
 )
 from .coordinator import ShieldDNSDataUpdateCoordinator
+
+_LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -105,7 +109,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = ShieldDNSDataUpdateCoordinator(
         hass, entry, client, host, port, update_interval
     )
-    await coordinator.async_config_entry_first_refresh()
+    startup_timeout = float(entry.options.get("startup_timeout", 6.0))
+    try:
+        await asyncio.wait_for(
+            coordinator.async_config_entry_first_refresh(), timeout=startup_timeout
+        )
+    except TimeoutError:
+        _LOGGER.info(
+            "ShieldDNS initial refresh exceeded %.1fs budget; proceeding with startup and refreshing in background",
+            startup_timeout,
+        )
+        entry.async_create_background_task(
+            hass,
+            coordinator.async_refresh(),
+            f"{DOMAIN}_deferred_refresh_{entry.entry_id}",
+        )
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
