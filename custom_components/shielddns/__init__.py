@@ -109,7 +109,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = ShieldDNSDataUpdateCoordinator(
         hass, entry, client, host, port, update_interval
     )
-    startup_timeout = float(entry.options.get("startup_timeout", 6.0))
+    startup_timeout = float(entry.options.get("startup_timeout", 3.0))
     try:
         await asyncio.wait_for(
             coordinator.async_config_entry_first_refresh(), timeout=startup_timeout

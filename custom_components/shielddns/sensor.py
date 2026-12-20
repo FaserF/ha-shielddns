@@ -30,7 +30,7 @@ class ShieldDNSSensorEntityDescription(SensorEntityDescription):
 
 def _get_stat(data: dict[str, Any], keys: list[str], default: Any = 0) -> Any:
     """Extract a statistic from data using multiple possible keys."""
-    stats = (data or {}).get("stats") or {}
+    stats = data.get("stats", {})
     for key in keys:
         if (value := stats.get(key)) is not None:
             return value
@@ -321,13 +321,33 @@ async def async_setup_entry(
     """Set up ShieldDNS sensor based on a config entry."""
     coordinator: ShieldDNSDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
 
-    async_add_entities(
-        ShieldDNSSensor(coordinator, description, entry.entry_id)
-        for description in SENSORS
-        if description.required_version is None
-        or AwesomeVersion(((coordinator.data or {}).get("stats") or {}).get("version", "0.0.0"))
-        >= AwesomeVersion(description.required_version)
-    )
+    added_keys: set[str] = set()
+
+    def _async_add_supported_sensors() -> None:
+        data = coordinator.data or {}
+        version_str = (
+            data.get("stats", {}).get("version", "0.0.0")
+            if isinstance(data, dict)
+            else "0.0.0"
+        )
+        current_ver = AwesomeVersion(version_str)
+        new_entities: list[ShieldDNSSensor] = []
+        for description in SENSORS:
+            if description.key in added_keys:
+                continue
+            if description.required_version is None or (
+                coordinator.data is not None
+                and current_ver >= AwesomeVersion(description.required_version)
+            ):
+                added_keys.add(description.key)
+                new_entities.append(
+                    ShieldDNSSensor(coordinator, description, entry.entry_id)
+                )
+        if new_entities:
+            async_add_entities(new_entities)
+
+    _async_add_supported_sensors()
+    entry.async_on_unload(coordinator.async_add_listener(_async_add_supported_sensors))
 
 
 class ShieldDNSSensor(ShieldDNSEntity, SensorEntity):

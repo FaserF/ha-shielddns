@@ -42,14 +42,14 @@ BINARY_SENSORS: tuple[ShieldDNSBinarySensorEntityDescription, ...] = (
         translation_key="abuse_detected",
         device_class=BinarySensorDeviceClass.SAFETY,
         required_version="1.6.0",
-        is_on_fn=lambda data: (data.get("stats") or {}).get("num_auto_blocked", 0) > 0,
+        is_on_fn=lambda data: data.get("stats", {}).get("num_auto_blocked", 0) > 0,
     ),
     ShieldDNSBinarySensorEntityDescription(
         key="dns_health",
         translation_key="dns_health",
         device_class=BinarySensorDeviceClass.CONNECTIVITY,
         required_version="1.6.0",
-        is_on_fn=lambda data: (data.get("stats") or {}).get("coredns_alive", True),
+        is_on_fn=lambda data: data.get("stats", {}).get("coredns_alive", True),
     ),
     ShieldDNSBinarySensorEntityDescription(
         key="cluster_connected",
@@ -102,12 +102,34 @@ async def async_setup_entry(
     """Set up ShieldDNS binary sensor based on a config entry."""
     coordinator: ShieldDNSDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
 
-    async_add_entities(
-        ShieldDNSBinarySensor(coordinator, description, entry.entry_id)
-        for description in BINARY_SENSORS
-        if description.required_version is None
-        or AwesomeVersion(((coordinator.data or {}).get("stats") or {}).get("version", "0.0.0"))
-        >= AwesomeVersion(description.required_version)
+    added_keys: set[str] = set()
+
+    def _async_add_supported_binary_sensors() -> None:
+        data = coordinator.data or {}
+        version_str = (
+            data.get("stats", {}).get("version", "0.0.0")
+            if isinstance(data, dict)
+            else "0.0.0"
+        )
+        current_ver = AwesomeVersion(version_str)
+        new_entities: list[ShieldDNSBinarySensor] = []
+        for description in BINARY_SENSORS:
+            if description.key in added_keys:
+                continue
+            if description.required_version is None or (
+                coordinator.data is not None
+                and current_ver >= AwesomeVersion(description.required_version)
+            ):
+                added_keys.add(description.key)
+                new_entities.append(
+                    ShieldDNSBinarySensor(coordinator, description, entry.entry_id)
+                )
+        if new_entities:
+            async_add_entities(new_entities)
+
+    _async_add_supported_binary_sensors()
+    entry.async_on_unload(
+        coordinator.async_add_listener(_async_add_supported_binary_sensors)
     )
 
 
