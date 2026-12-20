@@ -64,11 +64,12 @@ async def async_setup_entry(
     """Set up ShieldDNS update entity based on a config entry."""
     coordinator: ShieldDNSDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
 
+    stats = (coordinator.data or {}).get("stats") or {}
+    version = str(stats.get("version") or stats.get("Version") or "0.0.0")
     async_add_entities(
         ShieldDNSUpdateEntity(coordinator, description, entry.entry_id)
         for description in UPDATE_ENTITIES
-        if AwesomeVersion(coordinator.data.get("stats", {}).get("version", "0.0.0"))
-        >= AwesomeVersion("1.6.0")
+        if AwesomeVersion(version) >= AwesomeVersion("1.6.0")
     )
 
 
