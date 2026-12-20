@@ -41,20 +41,6 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 
 Monitor and manage your privately hosted [ShieldDNS](https://github.com/FaserF/ShieldDNS) ad-blocking and DNS resolver directly from Home Assistant. Track DNS queries, monitor blocklist effectiveness, and instantly toggle global web-filtering protection with ease.
 
-## 🧭 Quick Links
-
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [✨ Features](#-features) | [📦 Installation](#-installation) | [⚙️ Configuration](#️-configuration) | [🧱 Entities](#-entities) |
-| [📖 Automations](#-automation-examples) | [❓ FAQ](#-troubleshooting--faq) | [🧑‍💻 Development](#-development) | |
-
-
-### Why use this integration?
-
-ShieldDNS provides high-performance encrypted DoH/DoT DNS resolution with powerful ad and malware blocking. This integration provides **native monitoring** via the ShieldDNS API, allowing you to track daily queries, view how many ads were blocked, and control the entire protection mechanism (On/Off) instantly from your Home Assistant dashboard.
-
-No manual script-polling or complex setup is required — everything is handled via a modern, auto-discovering Config Flow.
-
 ## ✨ Features
 
 - **DNS Monitoring**:
@@ -84,22 +70,6 @@ No manual script-polling or complex setup is required — everything is handled 
 > Use the official [ShieldDNS Home Assistant Addon](https://github.com/FaserF/hassio-addons/tree/master/ShieldDNS) to install ShieldDNS as a supervised Add-on — no Docker setup required!
 > Once the addon is running, come back here to install this integration to connect it to your HA dashboard.
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and keeping up with OCI updates. Every donation helps me stay independent and dedicate more time to open-source work.
->
-> **This project is and will always remain 100% free.**
->
-> Donations are completely voluntary — but the more support I receive, the more time I can realistically invest into these projects. 💪
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -108,23 +78,6 @@ No manual script-polling or complex setup is required — everything is handled 
 | **Home Assistant Green / Yellow Hub** | Dedicated, power-efficient 24/7 smart home appliance | [Official Device Page →](https://fabiseitz.de/go/ha-hardware) |
 
 <!-- ha-marketplace:exclude-start -->
-## 📦 Installation
-
-### Home Assistant Marketplace (fka HACS) (Recommended)
-
-1. Open Marketplace in Home Assistant.
-2. Click the three dots -> **Custom repositories**.
-3. Add `FaserF/ha-shielddns` with category **Integration**.
-4. Search for **ShieldDNS**.
-5. Install and restart Home Assistant.
-
-### Manual Installation
-
-1. Download the latest release from the [Releases](https://github.com/FaserF/ha-shielddns/releases) page.
-2. Extract the `custom_components/shielddns` folder to your Home Assistant `custom_components` directory.
-3. Restart Home Assistant.
-<!-- ha-marketplace:exclude-end -->
-
 ## ⚙️ Configuration
 
 ### 1. ShieldDNS API Token Setup (Required)
@@ -371,10 +324,6 @@ pytest
 # Run linter
 ruff check .
 ```
-
-## 📄 License
-
-MIT License. See [LICENSE](LICENSE) for details.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
@@ -405,7 +354,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
