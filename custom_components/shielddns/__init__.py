@@ -23,6 +23,7 @@ from .const import (
     DOMAIN,
 )
 from .coordinator import ShieldDNSDataUpdateCoordinator
+from .frontend import async_setup_frontend
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -128,6 +129,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    show_sidebar = bool(entry.options.get("show_in_sidebar", False))
+    entry.async_on_unload(
+        await async_setup_frontend(hass, show_in_sidebar=show_sidebar)
+    )
 
     entry.async_on_unload(entry.add_update_listener(async_update_options))
 

@@ -19,6 +19,10 @@ class ShieldDNSApiClientCommunicationError(ShieldDNSApiClientError):
     """Exception to indicate a communication error."""
 
 
+class ShieldDNSApiClientNotFoundError(ShieldDNSApiClientError):
+    """Exception to indicate an optional API endpoint is not found (HTTP 404/405)."""
+
+
 class ShieldDNSApiClient:
     """API Client for interacting with ShieldDNS."""
 
@@ -63,16 +67,22 @@ class ShieldDNSApiClient:
         headers["X-Shield-Request"] = "true"
 
         try:
-            async with asyncio.timeout(self._timeout):
-                response = await self._session.request(
+            async with (
+                asyncio.timeout(self._timeout),
+                self._session.request(
                     method=method,
                     url=url,
                     headers=headers,
                     json=data,
                     ssl=self._verify_ssl if self._use_ssl else False,
-                )
+                ) as response,
+            ):
                 if response.status in (401, 403):
                     raise ShieldDNSApiClientAuthenticationError("Invalid credentials")
+                if response.status in (404, 405):
+                    raise ShieldDNSApiClientNotFoundError(
+                        f"Endpoint not found ({response.status}): {url}"
+                    )
                 response.raise_for_status()
                 if "application/json" in response.headers.get("content-type", ""):
                     return await response.json()

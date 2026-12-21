@@ -16,6 +16,7 @@ from .client import (
     ShieldDNSApiClient,
     ShieldDNSApiClientAuthenticationError,
     ShieldDNSApiClientError,
+    ShieldDNSApiClientNotFoundError,
 )
 from .const import DOMAIN, LOGGER
 
@@ -36,6 +37,9 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.client = client
         self.host = host
         self.port = port
+        self._apps_status_supported = True
+        self._topology_supported = True
+        self._openwrt_overview_supported = True
         # config_entry was added in Home Assistant 2024.12
         import inspect
 
@@ -70,8 +74,16 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             top_blocked_task = self.client.get_top_blocked()
             top_clients_task = self.client.get_top_clients()
             cluster_task = self.client.get_cluster_status()
-            apps_task = self.client.get_apps_status()
-            topology_task = self.client.get_unified_topology()
+            apps_task = (
+                self.client.get_apps_status()
+                if self._apps_status_supported
+                else asyncio.sleep(0, result={})
+            )
+            topology_task = (
+                self.client.get_unified_topology()
+                if self._topology_supported
+                else asyncio.sleep(0, result={})
+            )
 
             results = await asyncio.gather(
                 stats_task,
@@ -101,6 +113,21 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if isinstance(filtering_status, Exception):
                 raise filtering_status
 
+            if isinstance(apps_status, ShieldDNSApiClientNotFoundError):
+                LOGGER.debug(
+                    "ShieldDNS %s:%s does not expose /api/apps/status; disabling optional poll",
+                    self.host,
+                    self.port,
+                )
+                self._apps_status_supported = False
+            if isinstance(topology, ShieldDNSApiClientNotFoundError):
+                LOGGER.debug(
+                    "ShieldDNS %s:%s does not expose /api/topology; disabling optional poll",
+                    self.host,
+                    self.port,
+                )
+                self._topology_supported = False
+
             apps_dict = (
                 apps_status
                 if not isinstance(apps_status, Exception)
@@ -113,8 +140,10 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if isinstance(apps_dict.get("openwrt"), dict)
                 else {}
             )
-            if "openwrt" in apps_dict.get("enabled_apps", []) and ow_cfg.get(
-                "has_credentials"
+            if (
+                self._openwrt_overview_supported
+                and "openwrt" in apps_dict.get("enabled_apps", [])
+                and ow_cfg.get("has_credentials")
             ):
                 try:
                     ow = await self.client.get_openwrt_netui_status()
@@ -128,6 +157,18 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                             "audit_findings_count": len(findings),
                             "pending_tx": ow.get("pending_tx"),
                         }
+                except (
+                    ShieldDNSApiClientAuthenticationError,
+                    ShieldDNSApiClientNotFoundError,
+                ) as err:
+                    LOGGER.debug(
+                        "OpenWrt NetUI status disabled for %s:%s: %s",
+                        self.host,
+                        self.port,
+                        err,
+                    )
+                    self._openwrt_overview_supported = False
+                    netui_summary = {}
                 except ShieldDNSApiClientError as err:
                     LOGGER.debug("OpenWrt NetUI status fetch skipped: %s", err)
                     netui_summary = {}
