@@ -17,7 +17,13 @@ from .client import (
     ShieldDNSApiClientAuthenticationError,
     ShieldDNSApiClientCommunicationError,
 )
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from .config_flow_base import (
+    BaseConfigFlow,
+    BaseOptionsFlow,
+    build_boolean_selector,
+    build_number_selector,
+    build_password_selector,
+)
 from .const import (
     CONF_HOST,
     CONF_PORT,
@@ -107,10 +113,10 @@ class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
                 vol.Schema(
                     {
                         vol.Required(CONF_HOST): str,
-                        vol.Required(CONF_PORT, default=DEFAULT_PORT): int,
-                        vol.Required(CONF_TOKEN): str,
-                        vol.Optional(CONF_USE_SSL, default=True): bool,
-                        vol.Optional(CONF_VERIFY_SSL, default=True): bool,
+                        vol.Required(CONF_PORT, default=DEFAULT_PORT): build_number_selector(1, 65535),
+                        vol.Required(CONF_TOKEN): build_password_selector(),
+                        vol.Optional(CONF_USE_SSL, default=True): build_boolean_selector(),
+                        vol.Optional(CONF_VERIFY_SSL, default=True): build_boolean_selector(),
                     }
                 ),
             ),
@@ -245,9 +251,37 @@ class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
 
         return self.async_show_form(
             step_id="hassio_confirm",
-            data_schema=cast(Any, vol.Schema({vol.Required(CONF_TOKEN): str})),
+            data_schema=cast(Any, vol.Schema({vol.Required(CONF_TOKEN): build_password_selector()})),
             errors=errors,
             description_placeholders={"addon": self._addon_slug or ""},
+        )
+
+    async def async_step_reauth(
+        self, entry_data: dict[str, Any]
+    ) -> ConfigFlowResult:
+        """Handle reauthentication request."""
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Confirm updated ShieldDNS API token."""
+        errors: dict[str, str] = {}
+        entry = self._get_reauth_entry()
+        if user_input is not None:
+            updated = {**entry.data, CONF_TOKEN: user_input[CONF_TOKEN]}
+            try:
+                await validate_input(self.hass, updated)
+            except ShieldDNSApiClientAuthenticationError:
+                errors["base"] = "invalid_auth"
+            except ShieldDNSApiClientCommunicationError:
+                errors["base"] = "cannot_connect"
+            else:
+                return await self.async_reauth_entry({CONF_TOKEN: user_input[CONF_TOKEN]})
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=cast(Any, vol.Schema({vol.Required(CONF_TOKEN): build_password_selector()})),
+            errors=errors,
         )
 
     async def async_step_reconfigure(
