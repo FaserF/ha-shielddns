@@ -9,6 +9,7 @@ readme = "README.md"
 requires-python = "==3.15.3"
 
 [tool.ruff]
+extend = ".github/faserf/ruff.toml"
 target-version = "py314"
 line-length = 88
 
@@ -47,6 +48,7 @@ disallow_untyped_decorators = false
 
 
 [tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 testpaths = [
     "tests",
 ]

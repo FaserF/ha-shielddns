@@ -96,7 +96,9 @@ class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
             except Exception:  # pylint: disable=broad-except
                 errors["base"] = "unknown"
             else:
-                return await self.async_finish_with_privacy(title=info["title"], data=user_input)
+                return await self.async_finish_with_privacy(
+                    title=info["title"], data=user_input
+                )
 
         return self.async_show_form(
             step_id="user",
@@ -237,7 +239,9 @@ class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
             except Exception:
                 errors["base"] = "unknown"
             else:
-                return await self.async_finish_with_privacy(title=info["title"], data=user_input)
+                return await self.async_finish_with_privacy(
+                    title=info["title"], data=user_input
+                )
 
         return self.async_show_form(
             step_id="hassio_confirm",
