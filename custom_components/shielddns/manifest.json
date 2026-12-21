@@ -1,6 +1,9 @@
 {
   "domain": "shielddns",
   "name": "ShieldDNS",
+  "after_dependencies": [
+    "hassio"
+  ],
   "categories": [
     "computers_network.routers_network",
     "security_safety"
@@ -13,7 +16,6 @@
     "network"
   ],
   "dependencies": [
-    "hassio",
     "http",
     "panel_custom"
   ],
