@@ -41,15 +41,15 @@ UPDATE_ENTITIES: tuple[ShieldDNSUpdateEntityDescription, ...] = (
         translation_key="shielddns_update",
         device_class=UpdateDeviceClass.FIRMWARE,
         installed_version_fn=lambda data: (
-            data.get("stats", {}).get("version")
-            or data.get("stats", {}).get("Version")
+            ((data or {}).get("stats") or {}).get("version")
+            or ((data or {}).get("stats") or {}).get("Version")
             or None
         ),
         latest_version_fn=lambda data: (
-            data.get("stats", {}).get("latest_version")
-            or data.get("stats", {}).get("LatestVersion")
-            or data.get("stats", {}).get("version")
-            or data.get("stats", {}).get("Version")
+            ((data or {}).get("stats") or {}).get("latest_version")
+            or ((data or {}).get("stats") or {}).get("LatestVersion")
+            or ((data or {}).get("stats") or {}).get("version")
+            or ((data or {}).get("stats") or {}).get("Version")
             or None
         ),
     ),

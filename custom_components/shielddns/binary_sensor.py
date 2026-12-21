@@ -42,14 +42,14 @@ BINARY_SENSORS: tuple[ShieldDNSBinarySensorEntityDescription, ...] = (
         translation_key="abuse_detected",
         device_class=BinarySensorDeviceClass.SAFETY,
         required_version="1.6.0",
-        is_on_fn=lambda data: data.get("stats", {}).get("num_auto_blocked", 0) > 0,
+        is_on_fn=lambda data: (data.get("stats") or {}).get("num_auto_blocked", 0) > 0,
     ),
     ShieldDNSBinarySensorEntityDescription(
         key="dns_health",
         translation_key="dns_health",
         device_class=BinarySensorDeviceClass.CONNECTIVITY,
         required_version="1.6.0",
-        is_on_fn=lambda data: data.get("stats", {}).get("coredns_alive", True),
+        is_on_fn=lambda data: (data.get("stats") or {}).get("coredns_alive", True),
     ),
     ShieldDNSBinarySensorEntityDescription(
         key="cluster_connected",
@@ -106,7 +106,7 @@ async def async_setup_entry(
         ShieldDNSBinarySensor(coordinator, description, entry.entry_id)
         for description in BINARY_SENSORS
         if description.required_version is None
-        or AwesomeVersion(coordinator.data.get("stats", {}).get("version", "0.0.0"))
+        or AwesomeVersion(((coordinator.data or {}).get("stats") or {}).get("version", "0.0.0"))
         >= AwesomeVersion(description.required_version)
     )
 

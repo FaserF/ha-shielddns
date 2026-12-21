@@ -30,7 +30,7 @@ class ShieldDNSSensorEntityDescription(SensorEntityDescription):
 
 def _get_stat(data: dict[str, Any], keys: list[str], default: Any = 0) -> Any:
     """Extract a statistic from data using multiple possible keys."""
-    stats = data.get("stats", {})
+    stats = (data or {}).get("stats") or {}
     for key in keys:
         if (value := stats.get(key)) is not None:
             return value
@@ -325,7 +325,7 @@ async def async_setup_entry(
         ShieldDNSSensor(coordinator, description, entry.entry_id)
         for description in SENSORS
         if description.required_version is None
-        or AwesomeVersion(coordinator.data.get("stats", {}).get("version", "0.0.0"))
+        or AwesomeVersion(((coordinator.data or {}).get("stats") or {}).get("version", "0.0.0"))
         >= AwesomeVersion(description.required_version)
     )
 
