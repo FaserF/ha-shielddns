@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "domain": "shielddns",
+  "integration_name": "ShieldDNS",
+  "panel": {
+    "element": "shielddns-panel",
+    "entry": "custom_components/shielddns/static/panel/shielddns-panel.js",
+    "title": "ShieldDNS"
+  },
+  "config_entries": [
+    {
+      "entry_id": "shielddns_demo_entry",
+      "domain": "shielddns",
+      "title": "ShieldDNS (Demo)",
+      "state": "loaded",
+      "supports_options": true
+    }
+  ],
+  "devices": [
+    {
+      "id": "shielddns_demo_device",
+      "name": "ShieldDNS Hub",
+      "manufacturer": "FaserF",
+      "model": "ShieldDNS",
+      "sw_version": "1.0.0",
+      "identifiers": [["shielddns", "demo"]]
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "sensor.shielddns_status",
+      "platform": "shielddns",
+      "device_id": "shielddns_demo_device",
+      "config_entry_id": "shielddns_demo_entry",
+      "name": "Status",
+      "original_name": "Status",
+      "disabled_by": null
+    },
+    {
+      "entity_id": "switch.shielddns_enabled",
+      "platform": "shielddns",
+      "device_id": "shielddns_demo_device",
+      "config_entry_id": "shielddns_demo_entry",
+      "name": "Enabled",
+      "original_name": "Enabled",
+      "disabled_by": null
+    }
+  ],
+  "states": {
+    "sensor.shielddns_status": {
+      "entity_id": "sensor.shielddns_status",
+      "state": "Connected",
+      "attributes": { "friendly_name": "Status" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    },
+    "switch.shielddns_enabled": {
+      "entity_id": "switch.shielddns_enabled",
+      "state": "on",
+      "attributes": { "friendly_name": "Enabled" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    }
+  },
+  "options_flow": {
+    "flow_id": "shielddns_demo_flow",
+    "type": "form",
+    "step_id": "init",
+    "data_schema": [
+      { "name": "scan_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } }
+    ]
+  },
+  "translations": {},
+  "ws_responses": {},
+  "scenarios": {
+    "default": { "label": "Normal Operation", "states": {} },
+    "attention": {
+      "label": "Warning State",
+      "states": {
+        "sensor.shielddns_status": { "state": "Degraded", "attributes": { "friendly_name": "Status" } }
+      }
+    }
+  }
+}
