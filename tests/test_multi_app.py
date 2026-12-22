@@ -27,7 +27,10 @@ async def test_multi_app_topology_and_netui_entities(hass: HomeAssistant) -> Non
         ),
         patch(
             "custom_components.shielddns.client.ShieldDNSApiClient.get_apps_status",
-            return_value={"enabled_apps": ["shielddns", "openwrt", "fritzbox"]},
+            return_value={
+                "enabled_apps": ["shielddns", "openwrt", "fritzbox"],
+                "openwrt": {"has_credentials": True},
+            },
         ),
         patch(
             "custom_components.shielddns.client.ShieldDNSApiClient.get_unified_topology",
