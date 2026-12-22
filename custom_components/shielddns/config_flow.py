@@ -113,10 +113,16 @@ class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
                 vol.Schema(
                     {
                         vol.Required(CONF_HOST): str,
-                        vol.Required(CONF_PORT, default=DEFAULT_PORT): build_number_selector(1, 65535),
+                        vol.Required(
+                            CONF_PORT, default=DEFAULT_PORT
+                        ): build_number_selector(1, 65535),
                         vol.Required(CONF_TOKEN): build_password_selector(),
-                        vol.Optional(CONF_USE_SSL, default=True): build_boolean_selector(),
-                        vol.Optional(CONF_VERIFY_SSL, default=True): build_boolean_selector(),
+                        vol.Optional(
+                            CONF_USE_SSL, default=True
+                        ): build_boolean_selector(),
+                        vol.Optional(
+                            CONF_VERIFY_SSL, default=True
+                        ): build_boolean_selector(),
                     }
                 ),
             ),
@@ -251,14 +257,14 @@ class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
 
         return self.async_show_form(
             step_id="hassio_confirm",
-            data_schema=cast(Any, vol.Schema({vol.Required(CONF_TOKEN): build_password_selector()})),
+            data_schema=cast(
+                Any, vol.Schema({vol.Required(CONF_TOKEN): build_password_selector()})
+            ),
             errors=errors,
             description_placeholders={"addon": self._addon_slug or ""},
         )
 
-    async def async_step_reauth(
-        self, entry_data: dict[str, Any]
-    ) -> ConfigFlowResult:
+    async def async_step_reauth(self, entry_data: dict[str, Any]) -> ConfigFlowResult:
         """Handle reauthentication request."""
         return await self.async_step_reauth_confirm()
 
@@ -277,10 +283,14 @@ class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
             except ShieldDNSApiClientCommunicationError:
                 errors["base"] = "cannot_connect"
             else:
-                return await self.async_reauth_entry({CONF_TOKEN: user_input[CONF_TOKEN]})
+                return await self.async_reauth_entry(
+                    {CONF_TOKEN: user_input[CONF_TOKEN]}
+                )
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=cast(Any, vol.Schema({vol.Required(CONF_TOKEN): build_password_selector()})),
+            data_schema=cast(
+                Any, vol.Schema({vol.Required(CONF_TOKEN): build_password_selector()})
+            ),
             errors=errors,
         )
 

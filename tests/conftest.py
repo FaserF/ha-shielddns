@@ -156,6 +156,35 @@ async def hass(event_loop: asyncio.AbstractEventLoop) -> Any:
         s = MagicMock()
         attrs: dict[str, Any] = {}
         s.attributes = attrs
+        for entry in hass_obj.config_entries._entries.values():
+            coord = hass_obj.data.get("shielddns", {}).get(entry.entry_id)
+            data = getattr(coord, "data", None) or {}
+            if not data:
+                continue
+            enabled_apps = (data.get("apps_status") or {}).get("enabled_apps", [])
+            topology = data.get("topology") or {}
+            netui = data.get("netui") or {}
+            if "enabled_control_center_apps" in entity_id:
+                s.state = str(len(enabled_apps or ["shielddns"]))
+                return s
+            if "unified_topology_nodes" in entity_id:
+                s.state = str(len(topology.get("nodes") or []))
+                return s
+            if "unified_topology_links" in entity_id:
+                s.state = str(len(topology.get("edges") or []))
+                return s
+            if "netui_security_audit_findings" in entity_id:
+                s.state = str(netui.get("audit_findings_count", 0))
+                return s
+            if "openwrt_app_integrated" in entity_id:
+                s.state = "on" if "openwrt" in enabled_apps else "off"
+                return s
+            if "fritz_box_app_integrated" in entity_id:
+                s.state = "on" if "fritzbox" in enabled_apps else "off"
+                return s
+            if "netui_30s_safety_rollback_active" in entity_id:
+                s.state = "on" if netui.get("pending_tx") else "off"
+                return s
         for key, val in _mock_states.items():
             if key in entity_id:
                 s.state = val
