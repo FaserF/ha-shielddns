@@ -77,7 +77,7 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance (`v1.4.1`
 
 | Connector | Protocol | Integration |
 | :--- | :--- | :--- |
-| **ShieldDNS** | `auto-discovery` | DNS filtering & status integration |
+| **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
 ## 🛠️ Troubleshooting
 
