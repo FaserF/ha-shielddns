@@ -35,296 +35,61 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 [🛡️ Security](https://faserf.github.io/ha-shielddns/security/)
 <!-- readme:docs-end -->
 
-<!-- readme:custom-start -->
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-shielddns/latest/shielddns.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-shielddns/releases)
-<!-- ha-marketplace:exclude-end -->
+<!-- readme:auto-start -->
 
-Monitor and manage your privately hosted [ShieldDNS](https://github.com/FaserF/ShieldDNS) ad-blocking and DNS resolver directly from Home Assistant. Track DNS queries, monitor blocklist effectiveness, and instantly toggle global web-filtering protection with ease.
+## 🏗️ Architecture Overview
 
-## ✨ Features
+ShieldDNS Homeassistant Integration to control your ShieldDNS instance (`v1.4.1`)
 
-- **DNS Monitoring**:
-  - **Total Queries**: Track exactly how many DNS requests were made across your network today.
-  - **Blocked Queries**: See how many ads, trackers, and malicious domains were stopped.
-  - **Block Percentage**: Real-time ratio of blocked vs allowed traffic.
-  - **Unique Clients**: Monitor how many individual devices are currently utilizing ShieldDNS.
-  - **Real-time QPS**: Monitor your current **Queries Per Second** (10s average) for instant load feedback.
-  - **Performance Metrics**: Monitor **Average Response Time** (latency) and **Cache Hit Ratio** to ensure peak resolution speed.
-- **Instance Management**:
-  - **Global Filtering (Toggle)**: Instantly suspend or resume all blocklists and filtering across your entire network with a single switch.
-  - **Maintenance Buttons**:
-    - **Refresh Blocklists**: Sync and update your filter lists.
-    - **Reload Filters & DNS**: Full synchronization and DNS engine restart.
-    - **Recheck Upstreams**: Trigger a health check for upstream DNS servers.
-    - **Clear Query Logs**: Flush the SQLite query history with one click.
-- **Diagnostics**:
-  - **Download Diagnostics**: Native support for Home Assistant diagnostic reports (redacted for privacy).
-- **System Information**:
-  - Track your ShieldDNS instance performance directly via sensors.
-- **Native Experience**:
-  - **Full Localization**: English translations included (more coming soon).
-  - **Modern UI**: High-quality icons and branding for a premium dashboard look.
+- **Type:** `ha-integration`
+- **Repository:** `https://github.com/FaserF/ha-shielddns`
+- **HA Domain:** `shielddns` (`local_polling`)
+- **Detected CLI Flags:** 3 option(s)
 
-> [!TIP]
-> **Running ShieldDNS directly within Home Assistant OS?**
-> Use the official [ShieldDNS Home Assistant Addon](https://github.com/FaserF/hassio-addons/tree/master/ShieldDNS) to install ShieldDNS as a supervised Add-on — no Docker setup required!
-> Once the addon is running, come back here to install this integration to connect it to your HA dashboard.
+## 📋 Prerequisites
 
-## 🔌 Recommended Hardware & Ecosystem Links
+- Home Assistant `2025.1.0+`
+- HACS / Home Assistant Marketplace (recommended) or manual copy
 
-| Device / Service | Integration Use Case | Link |
-| :--- | :--- | :--- |
-| **OpenWrt-compatible Wi-Fi 6/7 Routers & Gateways** | Native Ubus/RPC, WireGuard, SQM & presence detection in Home Assistant | [Official Device Page →](https://github.com/FaserF/ha-openwrt) |
-| **Home Assistant Green / Yellow Hub** | Dedicated, power-efficient 24/7 smart home appliance | [Official Device Page →](https://fabiseitz.de/go/ha-hardware) |
+## 🚀 Quickstart
 
-<!-- ha-marketplace:exclude-start -->
+1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/shielddns` into your HA `/config/custom_components/`.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & Services → Add Integration** and select **ShieldDNS**.
+
 ## ⚙️ Configuration
 
-### 1. ShieldDNS API Token Setup (Required)
+| Key | Scope | Type | Description |
+| :--- | :--- | :--- | :--- |
+| `host` | `config:user, config:reconfigure` | `string/auto` | Host/IP Address |
+| `port` | `config:user, config:reconfigure` | `string/auto` | Port |
+| `token` | `config:user, config:hassio_confirm, config:reconfigure, options:init` | `string/auto` | API Token |
+| `use_ssl` | `config:user, config:reconfigure` | `string/auto` | Use HTTPS (SSL/TLS) |
+| `verify_ssl` | `config:user, config:reconfigure` | `string/auto` | Verify SSL Certificate |
+| `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `update_interval` | `options:init` | `option` | Update Interval (minutes) |
 
-The integration requires an API Token to communicate with your ShieldDNS instance securely.
+## 🔌 Services & Endpoints
 
-1. Open the ShieldDNS Web UI and navigate to **Settings** > **API Keys**.
-2. Create a new API key with the following permissions:
-    - `read:stats` (Required for sensors and status)
-    - `read:diagnostics` (Required for diagnostic reports)
-    - `write:rules` (Required for toggling protection, adding/removing rules, and client management)
-    - `write:maintenance` (Required for maintenance buttons like Refresh, Reload, Clear Logs, etc.)
-3. Copy the generated token.
-4. Note down the generated API Token.
+**Home Assistant Services:** `shielddns.allow_domain`, `shielddns.block_client`, `shielddns.block_domain`, `shielddns.delete_routing_rule`, `shielddns.remove_rule`, `shielddns.set_client_alias`, `shielddns.set_domain_mapping`, `shielddns.set_routing_rule`
 
-### 2. Home Assistant Integration Setup
+## 🔗 Automatic FaserF Ecosystem Connectors
 
-1. Go to **Settings > Devices & Services**.
-2. Click **Add Integration** and search for **ShieldDNS**.
-3. Enter the following details:
-   - **Host**: The IP address or hostname of your ShieldDNS server (e.g. `192.168.1.100`).
-   - **Port**: The Admin port of your ShieldDNS instance (usually `443` or `8080`).
-   - **API Token**: The token you generated in Step 1.
-4. The integration will now connect, authenticate, and automatically add your sensors and switches.
+| Connector | Protocol | Integration |
+| :--- | :--- | :--- |
+| **ShieldDNS** | `auto-discovery` | DNS filtering & status integration |
 
-> [!NOTE]
-> **Adjust later**: You can update your **API Token** or change the **Update Interval** (default: 5 minutes) at any time by going to the integration page in Home Assistant and clicking **Configure**.
+## 🛠️ Troubleshooting
 
-## 🧱 Entities
+- `cannot_connect`: Failed to connect
+- `invalid_auth`: Invalid authentication
+- `invalid_url`: Invalid URL format.
+- `no_results`: No matching results found. Please adjust your search.
+- `privacy_required`: Please confirm the data processing notice to continue.
+- `timeout`: Connection timed out. Please try again.
+- `unknown`: Unexpected error
 
-The integration provides the following entities to monitor and control your DNS network:
-
-### Sensors
-
-- **Total Queries Today**: Absolute count of all DNS requests processed today.
-- **Blocked Queries Today**: Absolute count of requests blocked by your filter lists.
-- **Block Percentage**: The percentage of today's total traffic that was blocked.
-- **Unique Clients**: How many client IPs have made queries in the last 24 hours.
-- **Avg. Response Time**: The average latency of DNS resolutions in milliseconds.
-- **Cache Hit Ratio**: Effectiveness of the local cache (percentage of queries served from cache).
-- **CPU Load (1m)**: The current 1-minute system load average.
-- **Memory Usage**: Amount of RAM currently utilized by the system (in MB).
-- **Database Size**: Current size of the SQLite query database on disk.
-- **Auto-Blocked Clients**: Number of clients currently under automated abuse protection.
-- **Connected Clients**: Real-time count of all unique devices that have utilized ShieldDNS for resolution.
-- **Current QPS**: Real-time Queries Per Second processed by the engine (10s rolling average).
-- **Blocked Domains (Total)**: Total number of unique domains currently blocked across all active lists.
-- **System Uptime**: The duration since the ShieldDNS service was last started.
-
-### Binary Sensors
-
-- **Abuse Protection Active**: On if any client is currently blocked due to malicious behavior patterns.
-- **DNS Server Health**: On if the CoreDNS engine is healthy and responding to queries.
-
-### Update
-
-- **ShieldDNS Update**: Monitor and trigger updates for the ShieldDNS core application.
-
-### Switch
-
-- **Global Filtering**: Turn this off to temporarily disable all ad-blocking and filtering. Turn it back on to resume normal protection.
-
-### Button
-
-- **Refresh Blocklists**: Fetch the latest updates for all subscribed filter lists.
-- **Reload Filters & DNS**: Performs a full sync of configuration and restarts the DNS engine.
-- **Recheck Upstreams**: Triggers a manual health and latency check for configured upstream servers.
-- **Clear Query Logs**: Deletes all recorded DNS query history from the database.
-
-### Services
-
-- **`shielddns.block_domain`**: Instantly add a domain to the blocklist.
-- **`shielddns.allow_domain`**: Instantly add a domain to the allowlist.
-- **`shielddns.remove_rule`**: Remove a domain rule from both lists.
-- **`shielddns.set_client_alias`**: Assign a friendly name (alias) to a client's IP address.
-- **`shielddns.block_client`**: Toggle blocking status for a specific client device by its IP.
-
-## 📖 Automation Examples
-
-Maximize your network control with these advanced automation examples.
-
-<details>
-<summary><b>⏱️ Temporary Device Bypass (1-Hour Unblock)</b></summary>
-
-Automatically unblock a device for 1 hour (e.g., to bypass filtering for a specific task) and then restore the block.
-
-```yaml
-alias: "ShieldDNS: Temporary Device Bypass"
-description: "Unblocks a client IP for 1 hour"
-trigger:
-  - platform: state
-    entity_id: input_boolean.bypass_gaming_pc
-    to: "on"
-action:
-  - service: shielddns.block_client
-    data:
-      ip: "192.168.1.50"
-      block: false
-  - delay: "01:00:00"
-  - service: shielddns.block_client
-    data:
-      ip: "192.168.1.50"
-      block: true
-  - service: input_boolean.turn_off
-    target:
-      entity_id: input_boolean.bypass_gaming_pc
-```
-
-</details>
-
-<details>
-<summary><b>🚨 Security Alert: High Block Rate</b></summary>
-
-Receive a notification if more than 40% of queries in your network are being blocked, which could indicate a malware infection or an aggressive tracker.
-
-```yaml
-alias: "ShieldDNS: High Block-Rate Warning"
-trigger:
-  - platform: numeric_state
-    entity_id: sensor.shielddns_block_percentage
-    above: 40
-    for: "00:05:00"
-action:
-  - service: notify.mobile_app_your_phone
-    data:
-      title: "🛡️ ShieldDNS Security Alert"
-      message: "High block rate detected! {{ states('sensor.shielddns_block_percentage') }}% of queries are being blocked."
-      data:
-        clickAction: "/config/devices/dashboard"
-```
-
-</details>
-
-<details>
-<summary><b>🌙 Night-time Child Protection (Scheduled Blocking)</b></summary>
-
-Automatically block access for a child's tablet or console during night hours.
-
-```yaml
-alias: "ShieldDNS: Night-time Console Block"
-trigger:
-  - platform: time
-    at: "20:00:00"
-    id: "night"
-  - platform: time
-    at: "08:00:00"
-    id: "morning"
-action:
-  - service: shielddns.block_client
-    data:
-      ip: "192.168.1.135"
-      block: "{{ trigger.id == 'night' }}"
-```
-
-</details>
-
-<details>
-<summary><b>🚀 Automatic Update Notifications</b></summary>
-
-Stay informed when a new version of ShieldDNS or CoreDNS is released (Uses the native `update` platform introduced in v1.6.0).
-
-```yaml
-alias: "ShieldDNS: Release Notification"
-trigger:
-  - platform: state
-    entity_id: update.shielddns_update
-    from: "off"
-    to: "on"
-action:
-  - service: notify.mobile_app_your_phone
-    data:
-      title: "🚀 Update Available: ShieldDNS"
-      message: "A new version ({{ state_attr('update.shielddns_update', 'latest_version') }}) is available. Current: {{ state_attr('update.shielddns_update', 'installed_version') }}"
-```
-
-</details>
-
-<details>
-<summary><b>📺 Dynamic Maintenance Bypass</b></summary>
-
-Temporarily disable all filtering when a specific maintenance task (e.g. system backup) is running.
-
-```yaml
-alias: "ShieldDNS: Maintenance Protection Toggle"
-trigger:
-  - platform: state
-    entity_id: binary_sensor.backup_running
-    to: "on"
-    id: "disable"
-  - platform: state
-    entity_id: binary_sensor.backup_running
-    to: "off"
-    id: "enable"
-action:
-  - service: switch.turn_{{ 'off' if trigger.id == 'disable' else 'on' }}
-    target:
-      entity_id: switch.shielddns_global_filtering
-```
-
-</details>
-
-<details>
-<summary><b>☁️ Guest Mode: Dynamic Content Blocking</b></summary>
-
-Switch your network to a stricter mode when the guest Wi-Fi is active.
-
-```yaml
-alias: "ShieldDNS: Switch to Strict Mode"
-trigger:
-  - platform: state
-    entity_id: binary_sensor.guest_wifi_active
-    to: "on"
-action:
-  - service: shielddns.block_domain
-    data:
-      domain: "tiktok.com"
-  - service: shielddns.block_domain
-    data:
-      domain: "roblox.com"
-```
-
-</details>
-
-## ❓ Troubleshooting & FAQ
-
-### "Failed to connect" during setup
-
-- Double-check your **Host** and **Port**. If your ShieldDNS is behind a reverse proxy, ensure the port matches the external proxy port.
-- Ensure the **API Token** was copied correctly and hasn't been revoked.
-
-### The Global Filtering switch turns back on/off immediately after I click it
-
-- This usually indicates a permissions issue. Ensure your API Token has the `write:filtering` permission to toggle state modifications.
-
-## 🧑‍💻 Development
-
-```bash
-# Setup development environment
-pip install requirements_test.txt
-
-# Run tests
-pytest
-
-# Run linter
-ruff check .
-```
-<!-- readme:custom-end -->
+<!-- readme:auto-end -->
 
 <!-- readme:install-start -->
 <!-- ha-marketplace:exclude-start -->
