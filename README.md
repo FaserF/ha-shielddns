@@ -67,6 +67,8 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance (`v1.4.1`
 | `use_ssl` | `config:user, config:reconfigure` | `string/auto` | Use HTTPS (SSL/TLS) |
 | `verify_ssl` | `config:user, config:reconfigure` | `string/auto` | Verify SSL Certificate |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `update_interval` | `options:init` | `option` | Update Interval (minutes) |
 
 ## 🔌 Services & Endpoints
