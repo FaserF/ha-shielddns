@@ -20,6 +20,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .coordinator import ShieldDNSDataUpdateCoordinator
 from .entity import ShieldDNSEntity
+from .self_update_base import async_setup_self_update
 from .update_base import (
     FaserFUpdateEntityMixin,
     clamp_latest_version,
@@ -71,6 +72,7 @@ async def async_setup_entry(
         for description in UPDATE_ENTITIES
         if AwesomeVersion(version) >= AwesomeVersion("1.6.0")
     )
+    await async_setup_self_update(hass, entry, async_add_entities)
 
 
 class ShieldDNSUpdateEntity(FaserFUpdateEntityMixin, ShieldDNSEntity, UpdateEntity):
