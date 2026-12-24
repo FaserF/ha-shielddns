@@ -1,0 +1,73 @@
+{
+  "entity": {
+    "sensor": {
+      "blocked_queries": {
+        "default": "mdi:shield-remove-outline"
+      },
+      "block_percentage": {
+        "default": "mdi:percent-outline"
+      },
+      "unique_clients": {
+        "default": "mdi:devices"
+      },
+      "avg_response_time": {
+        "default": "mdi:timer-outline"
+      },
+      "cache_hit_ratio": {
+        "default": "mdi:database-check-outline"
+      },
+      "db_size": {
+        "default": "mdi:database-outline"
+      },
+      "ram_usage": {
+        "default": "mdi:memory"
+      },
+      "cpu_usage": {
+        "default": "mdi:cpu-64-bit"
+      },
+      "auto_blocked_count": {
+        "default": "mdi:shield-alert-outline"
+      },
+      "connected_clients": {
+        "default": "mdi:lan-connect"
+      },
+      "active_qps": {
+        "default": "mdi:speedometer"
+      },
+      "uptime": {
+        "default": "mdi:clock-outline"
+      },
+      "blocked_domains": {
+        "default": "mdi:block-helper"
+      },
+      "top_blocked_domain": {
+        "default": "mdi:web-cancel"
+      },
+      "top_client": {
+        "default": "mdi:account-network-outline"
+      },
+      "cluster_role": {
+        "default": "mdi:server-network"
+      },
+      "cluster_node_type": {
+        "default": "mdi:sitemap-outline"
+      },
+      "cluster_replicas": {
+        "default": "mdi:server-plus-outline"
+      },
+      "enabled_apps_count": {
+        "default": "mdi:apps"
+      }
+    }
+  },
+  "services": {
+    "block_domain": "mdi:block-helper",
+    "allow_domain": "mdi:check-circle-outline",
+    "remove_rule": "mdi:delete-outline",
+    "set_client_alias": "mdi:label-outline",
+    "block_client": "mdi:account-cancel-outline",
+    "set_domain_mapping": "mdi:dns-outline",
+    "set_routing_rule": "mdi:routes",
+    "delete_routing_rule": "mdi:close-circle-outline"
+  }
+}
