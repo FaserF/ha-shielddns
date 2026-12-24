@@ -28,9 +28,9 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Documentation & Guides
+## 📖 Website, Live Demo & Documentation
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-shielddns/](https://faserf.github.io/ha-shielddns/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the website & interactive documentation at **[https://faserf.github.io/ha-shielddns/](https://faserf.github.io/ha-shielddns/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
 [🛡️ Security](https://faserf.github.io/ha-shielddns/security/)
 <!-- readme:docs-end -->
