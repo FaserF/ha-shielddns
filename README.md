@@ -1,14 +1,14 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=ShieldDNS&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=ShieldDNS%20Homeassistant%20Integration%20to%20control%20your%20ShieldDNS%20instance&descAlignY=68&descSize=18" alt="ShieldDNS Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-shielddns" alt="ShieldDNS Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # ShieldDNS
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-shielddns/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-shielddns/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-shielddns/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-shielddns/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-shielddns/latest/shielddns.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-shielddns/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-shielddns?style=flat-square)](https://github.com/FaserF/ha-shielddns/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-shielddns.svg?style=flat-square)](LICENSE)
@@ -21,10 +21,7 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-shielddns/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-shielddns/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-shielddns/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-shielddns/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
