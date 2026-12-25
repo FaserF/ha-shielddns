@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -26,6 +27,8 @@ from .update_base import (
     clamp_latest_version,
     format_fallback_release_notes,
 )
+
+_LOGGER = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -117,7 +120,48 @@ class ShieldDNSUpdateEntity(FaserFUpdateEntityMixin, ShieldDNSEntity, UpdateEnti
         return "https://github.com/FaserF/ShieldDNS/releases"
 
     async def async_release_notes(self) -> str | None:
-        """Return markdown release notes link for ShieldDNS."""
+        """Return real ShieldDNS changelog / GitHub release notes (with link fallback)."""
+        stats = (self.coordinator.data or {}).get("stats") or {}
+        upd_info = (self.coordinator.data or {}).get("update_info") or {}
+        changelog = (
+            upd_info.get("changelog")
+            or stats.get("changelog")
+            or stats.get("release_notes")
+        )
+        if isinstance(changelog, str) and changelog.strip():
+            notes = changelog.strip()
+            if self.release_url and self.release_url not in notes:
+                notes = f"{notes}\n\n[Full Release Notes]({self.release_url})"
+            return notes
+        try:
+            from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+            from .update_base import (
+                DEFAULT_TTL_SECONDS,
+                GitHubReleaseCache,
+                async_fetch_github_release,
+            )
+
+            cache_path = self.hass.config.path(
+                ".faserf_update", "shielddns-server-cache.json"
+            )
+            cache = getattr(self, "_gh_notes_cache", None)
+            if cache is None:
+                cache = GitHubReleaseCache(cache_path, lazy=True)
+                self._gh_notes_cache = cache
+            session = async_get_clientsession(self.hass)
+            await async_fetch_github_release(
+                session,
+                "FaserF/ShieldDNS",
+                cache,
+                installed_version=self.installed_version or "",
+                ttl_seconds=DEFAULT_TTL_SECONDS,
+                hass=self.hass,
+            )
+            if cache.release_notes:
+                return cache.release_notes
+        except Exception as exc:  # noqa: BLE001
+            _LOGGER.debug("GitHub release notes fetch failed for ShieldDNS: %s", exc)
         return format_fallback_release_notes(
             "ShieldDNS",
             self.installed_version,
