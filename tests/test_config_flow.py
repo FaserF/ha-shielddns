@@ -50,7 +50,7 @@ async def test_form(hass: HomeAssistant) -> None:
             result2["flow_id"], {"privacy_accepted": True}
         )
     assert result2["type"] == FlowResultType.CREATE_ENTRY
-    assert result2["title"] == "ShieldDNS (192.168.1.100)"
+    assert result2["title"] == "ShieldDNS"
     assert result2["data"] == {
         CONF_HOST: "192.168.1.100",
         CONF_PORT: 443,
@@ -134,7 +134,7 @@ async def test_hassio_discovery_aborts_when_already_configured_legacy_uid(
     existing = MockConfigEntry(
         domain=DOMAIN,
         data={
-            CONF_HOST: "shieldha.tailnet.fabiseitz.de",
+            CONF_HOST: "dns.example.test",
             CONF_PORT: 443,
             CONF_TOKEN: "tok",
         },
@@ -201,7 +201,7 @@ async def test_reconfigure_updates_entry(hass: HomeAssistant) -> None:
     existing = MockConfigEntry(
         domain=DOMAIN,
         data={
-            CONF_HOST: "shieldha.tailnet.fabiseitz.de",
+            CONF_HOST: "dns.example.test",
             CONF_PORT: 8443,
             CONF_TOKEN: "tok",
         },
@@ -225,7 +225,7 @@ async def test_reconfigure_updates_entry(hass: HomeAssistant) -> None:
     ):
         result = await flow.async_step_reconfigure(
             {
-                CONF_HOST: "shieldha.tailnet.fabiseitz.de",
+                CONF_HOST: "dns.example.test",
                 CONF_PORT: 443,
                 CONF_TOKEN: "tok",
                 "use_ssl": True,
@@ -264,7 +264,7 @@ async def test_hassio_discovery_migrates_replaced_repo_slug(
     existing = MockConfigEntry(
         domain=DOMAIN,
         data={
-            CONF_HOST: "shieldha.tailnet.fabiseitz.de",
+            CONF_HOST: "dns.example.test",
             CONF_PORT: 443,
             CONF_TOKEN: "tok",
         },

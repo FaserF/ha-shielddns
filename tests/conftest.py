@@ -284,13 +284,13 @@ async def hass(event_loop: asyncio.AbstractEventLoop) -> Any:
         entry = MockConfigEntry(
             domain="shielddns",
             data=user_input or {},
-            title=f"ShieldDNS ({host})",
+            title="ShieldDNS",
         )
         hass_obj.config_entries._entries[entry.entry_id] = entry
         await async_setup_entry(hass_obj, entry)
         return {
             "type": "create_entry",
-            "title": f"ShieldDNS ({host})",
+            "title": "ShieldDNS",
             "data": user_input or {},
             "result": entry,
         }

@@ -67,7 +67,7 @@ async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> dict[str,
 
     await client.get_stats()
 
-    return {"title": f"ShieldDNS ({data[CONF_HOST]})"}
+    return {"title": "ShieldDNS"}
 
 
 class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore

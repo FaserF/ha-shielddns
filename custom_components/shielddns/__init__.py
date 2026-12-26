@@ -24,6 +24,7 @@ from .const import (
 )
 from .coordinator import ShieldDNSDataUpdateCoordinator
 from .frontend import async_setup_frontend
+from .pii_migration import async_sanitize_entry_and_registry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -94,6 +95,12 @@ DELETE_ROUTING_RULE_SCHEMA = vol.Schema(
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up ShieldDNS from a config entry."""
+    await async_sanitize_entry_and_registry(
+        hass,
+        entry,
+        "ShieldDNS",
+        pii_pattern=r"(?i)^shielddns\s*\(.+\)$|\.tailnet\.|\b\d{1,3}(?:\.\d{1,3}){3}\b",
+    )
     session = async_get_clientsession(hass)
     host = entry.data[CONF_HOST]
     port = entry.data[CONF_PORT]

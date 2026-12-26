@@ -29,7 +29,7 @@ class ShieldDNSEntity(CoordinatorEntity[ShieldDNSDataUpdateCoordinator]):
             version = self.coordinator.data["stats"].get("version", "Unknown")
         return DeviceInfo(
             identifiers={(DOMAIN, self.entry_id)},
-            name=f"ShieldDNS ({self.coordinator.host})",
+            name="ShieldDNS",
             manufacturer="ShieldDNS",
             model="Secure DNS Management",
             sw_version=version,

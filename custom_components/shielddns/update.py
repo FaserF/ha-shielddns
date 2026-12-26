@@ -41,8 +41,8 @@ class ShieldDNSUpdateEntityDescription(UpdateEntityDescription):
 
 UPDATE_ENTITIES: tuple[ShieldDNSUpdateEntityDescription, ...] = (
     ShieldDNSUpdateEntityDescription(
-        key="shielddns_update",
-        translation_key="shielddns_update",
+        key="server_update",
+        translation_key="server_update",
         device_class=UpdateDeviceClass.FIRMWARE,
         installed_version_fn=lambda data: (
             ((data or {}).get("stats") or {}).get("version")

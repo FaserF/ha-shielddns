@@ -213,8 +213,8 @@
       }
     },
     "update": {
-      "shielddns_update": {
-        "name": "ShieldDNS Update"
+      "server_update": {
+        "name": "Server Update"
       }
     }
   },
