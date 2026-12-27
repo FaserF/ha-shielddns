@@ -89,8 +89,8 @@ set_client_alias:
       selector:
         text: null
     ip:
-      description: The IP address of the client (e.g., 192.168.1.50).
-      example: 192.168.1.50
+      description: The IP address of the client (e.g., 192.0.2.50).
+      example: 192.0.2.50
       name: Client IP
       required: true
       selector:
