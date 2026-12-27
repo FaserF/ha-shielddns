@@ -18,6 +18,12 @@ from .client import (
     ShieldDNSApiClientError,
     ShieldDNSApiClientNotFoundError,
 )
+
+try:
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:  # HA < 2026.12
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc,assignment]
+
 from .const import DOMAIN, LOGGER
 
 
@@ -201,6 +207,6 @@ class ShieldDNSDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 f"Authentication failed for {self.host}:{self.port}: {exception}"
             ) from exception
         except ShieldDNSApiClientError as exception:
-            raise UpdateFailed(
+            raise UpdateFailedUnreachable(
                 f"Error communicating with API ({self.host}:{self.port}): {exception}"
             ) from exception

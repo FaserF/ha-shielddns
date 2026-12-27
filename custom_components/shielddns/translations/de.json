@@ -10,6 +10,13 @@
           "token": "API-Token",
           "use_ssl": "HTTPS verwenden (SSL/TLS)",
           "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "host": "Hostname oder IP-Adresse des Zielservers oder Geräts.",
+          "port": "TCP-Port für die Verbindung zum Dienst.",
+          "token": "API-Token zur Authentifizierung.",
+          "use_ssl": "Verschlüsselte HTTPS-Verbindung (SSL/TLS) verwenden.",
+          "verify_ssl": "Das TLS-Zertifikat des Servers gegen vertrauenswürdige CAs prüfen."
         }
       },
       "hassio_confirm": {
@@ -17,6 +24,9 @@
         "description": "Möchten Sie das ShieldDNS-Addon ({addon}) einrichten? Sie müssen Ihr ShieldDNS-API-Token eingeben.",
         "data": {
           "token": "API-Token"
+        },
+        "data_description": {
+          "token": "API-Token zur Authentifizierung."
         }
       },
       "reconfigure": {
@@ -28,6 +38,13 @@
           "token": "API-Token",
           "use_ssl": "HTTPS verwenden (SSL/TLS)",
           "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "host": "Hostname oder IP-Adresse des Zielservers oder Geräts.",
+          "port": "TCP-Port für die Verbindung zum Dienst.",
+          "token": "API-Token zur Authentifizierung.",
+          "use_ssl": "Verschlüsselte HTTPS-Verbindung (SSL/TLS) verwenden.",
+          "verify_ssl": "Das TLS-Zertifikat des Servers gegen vertrauenswürdige CAs prüfen."
         }
       },
       "privacy": {
@@ -37,6 +54,11 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Bestätige, dass du die Datenverarbeitung dieser Integration geprüft hast.",
+          "sentinel_issues_opt_in": "Optional bereinigte Fehler- und Diagnoseberichte mit HA Sentinel teilen.",
+          "sentinel_analytics_opt_in": "Optional anonyme Nutzungszähler mit HA Sentinel teilen."
         }
       }
     },
@@ -80,8 +102,15 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub Personal Access Token zur Erhöhung der API-Limits für Update-Prüfungen."
             }
           }
+        },
+        "data_description": {
+          "token": "API-Token zur Authentifizierung.",
+          "update_interval": "Abfrageintervall zwischen automatischen Aktualisierungen."
         }
       }
     }
