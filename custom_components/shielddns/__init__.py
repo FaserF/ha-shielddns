@@ -23,6 +23,7 @@ from .const import (
     DOMAIN,
 )
 from .coordinator import ShieldDNSDataUpdateCoordinator
+from .device_identity import format_instance_title, should_upgrade_legacy_title
 from .frontend import async_setup_frontend
 from .pii_migration import async_sanitize_entry_and_registry
 
@@ -95,6 +96,17 @@ DELETE_ROUTING_RULE_SCHEMA = vol.Schema(
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up ShieldDNS from a config entry."""
+    host = str(entry.data.get(CONF_HOST) or "")
+    uid = str(entry.unique_id or "")
+    addon_slug = uid if uid.endswith("_shielddns") or uid.startswith("local_") else None
+    auto_title = format_instance_title(
+        "ShieldDNS",
+        host=host or None,
+        addon_slug=addon_slug,
+        force_suffix=bool(host),
+    )
+    if should_upgrade_legacy_title(entry.title, "ShieldDNS", auto_title):
+        hass.config_entries.async_update_entry(entry, title=auto_title)
     await async_sanitize_entry_and_registry(
         hass,
         entry,
