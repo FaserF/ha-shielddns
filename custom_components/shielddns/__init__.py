@@ -135,6 +135,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
+    from .backup_service import async_register_backup_service
+
+    async_register_backup_service(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     show_sidebar = bool(entry.options.get("show_in_sidebar", False))

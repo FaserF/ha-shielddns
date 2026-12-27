@@ -111,6 +111,14 @@ class ShieldDNSUpdateEntity(FaserFUpdateEntityMixin, ShieldDNSEntity, UpdateEnti
         return clamp_latest_version(latest, self.installed_version)
 
     @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Mark ShieldDNS server updates as externally managed."""
+        return {
+            "updatable_via_ha": False,
+            "update_method": "external",
+        }
+
+    @property
     def release_url(self) -> str | None:
         """Return the GitHub release URL for the latest version."""
         ver = self.latest_version

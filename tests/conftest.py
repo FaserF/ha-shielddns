@@ -280,7 +280,7 @@ async def hass(event_loop: asyncio.AbstractEventLoop) -> Any:
         """Default: create an entry and trigger async_setup_entry so test assertions pass."""
         from custom_components.shielddns import async_setup_entry
 
-        host = (user_input or {}).get("host", "unknown")
+        (user_input or {}).get("host", "unknown")
         entry = MockConfigEntry(
             domain="shielddns",
             data=user_input or {},
