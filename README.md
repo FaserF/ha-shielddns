@@ -21,7 +21,7 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 
 ## 🧭 Quick Links
 
-[📖 Docs](https://faserf.github.io/ha-shielddns/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-shielddns/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
+[📖 Docs](https://faserf.github.io/ha-shielddns/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-shielddns/issues) · [🏠 All HA Projects](https://faserf.github.io/hassio-addons/store/) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
@@ -98,10 +98,23 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`shielddns`).
 
-> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://faserf.github.io/hassio-addons/store/](https://faserf.github.io/hassio-addons/store/)
 
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
+
+<!-- readme:ecosystem-start -->
+## 🌐 FaserF Ecosystem
+
+This integration works together with these FaserF Home Assistant companions (browse all in the **[Unified HA Store](https://faserf.github.io/hassio-addons/store/)**):
+
+| Companion | Type | Links |
+| :--- | :--- | :--- |
+| **ShieldDNS** — ShieldDNS resolver app | HA App (Add-on) | [Store Page](https://faserf.github.io/hassio-addons/store/shielddns/) · [YAML Configurator](https://faserf.github.io/hassio-addons/demo/?addon=ShieldDNS) · [Open in HA](https://my.home-assistant.io/redirect/supervisor_addon/?addon=605cee21_shielddns) |
+| **ha-cloudflare** — Cloudflare Advanced integration | HA Integration | [Docs](https://faserf.github.io/ha-cloudflare/) · [Store](https://faserf.github.io/hassio-addons/store/ha-cloudflare/) |
+
+[Store Listing](https://faserf.github.io/hassio-addons/store/ha-shielddns/) · [Browse All HA Apps & Integrations](https://faserf.github.io/hassio-addons/store/) · [Optional: HA Sentinel Docs](https://faserf.github.io/ha-sentinel/)
+<!-- readme:ecosystem-end -->
 
 <!-- readme:support-start -->
 ## ❤️ Support This Project

@@ -128,7 +128,7 @@ class ShieldDNSConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore
             ),
             errors=errors,
             description_placeholders={
-                "docs_url": "https://github.com/FaserF/ha-shielddns"
+                "docs_url": "https://faserf.github.io/ha-shielddns/"
             },
         )
 
