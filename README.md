@@ -1,50 +1,44 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=ShieldDNS&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=ShieldDNS%20Homeassistant%20Integration%20to%20control%20your%20ShieldDNS%20instance&descAlignY=68&descSize=18" alt="ShieldDNS Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-shielddns" alt="ShieldDNS Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # ShieldDNS
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-shielddns/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-shielddns/actions/workflows/ci.yml)
-[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-shielddns/latest/shielddns.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-shielddns/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-shielddns/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-shielddns/actions/workflows/ci.yml)
+[![Downloads](https://img.shields.io/github/downloads/FaserF/ha-shielddns/latest/shielddns.zip?label=Downloads&style=flat-square)](https://github.com/FaserF/ha-shielddns/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-shielddns?style=flat-square)](https://github.com/FaserF/ha-shielddns/releases)
-[![License](https://img.shields.io/github/license/FaserF/ha-shielddns.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-shielddns&category=integration)
+[![License](https://img.shields.io/github/license/FaserF/ha-shielddns?style=flat-square)](LICENSE)
+[![Home Assistant Marketplace](https://img.shields.io/badge/HA-Marketplace-blue?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-shielddns&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=shielddns)
-[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-shielddns/)
+[![Documentation](https://img.shields.io/badge/docs-Documentation-blue?style=flat-square)](https://faserf.github.io/ha-shielddns/)
 <!-- ha-marketplace:exclude-end -->
 
 ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-shielddns/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-shielddns/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-shielddns/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-shielddns/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
 ## 📖 Website, Live Demo & Documentation
 
-> Explore the website & interactive documentation at **[https://faserf.github.io/ha-shielddns/](https://faserf.github.io/ha-shielddns/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the documentation at **[https://faserf.github.io/ha-shielddns/](https://faserf.github.io/ha-shielddns/)** — configuration guides, usage examples, and troubleshooting.
 
 [🛡️ Security](https://faserf.github.io/ha-shielddns/security/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
 
-## 🏗️ Architecture Overview
+## 🏗️ Overview
 
-ShieldDNS Homeassistant Integration to control your ShieldDNS instance (`v1.4.1`)
+ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 
-- **Type:** `ha-integration`
-- **Repository:** `https://github.com/FaserF/ha-shielddns`
-- **HA Domain:** `shielddns` (`local_polling`)
-- **Detected CLI Flags:** 3 option(s)
+- **Home Assistant Domain:** `shielddns` (`local_polling`)
 
 ## 📋 Prerequisites
 
@@ -53,7 +47,7 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance (`v1.4.1`
 
 ## 🚀 Quickstart
 
-1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/shielddns` into your HA `/config/custom_components/`.
+1. Install via **Home Assistant Marketplace** or copy `custom_components/shielddns` into your HA `/config/custom_components/`.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & Services → Add Integration** and select **ShieldDNS**.
 
@@ -75,11 +69,11 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance (`v1.4.1`
 
 **Home Assistant Services:** `shielddns.allow_domain`, `shielddns.block_client`, `shielddns.block_domain`, `shielddns.delete_routing_rule`, `shielddns.remove_rule`, `shielddns.set_client_alias`, `shielddns.set_domain_mapping`, `shielddns.set_routing_rule`
 
-## 🔗 Automatic FaserF Ecosystem Connectors
+## 🔌 Integrations & Protocols
 
-| Connector | Protocol | Integration |
+| Integration | Protocol | Description |
 | :--- | :--- | :--- |
-| **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
+| **ShieldDNS** | `auto-discovery` | DNS filtering & status integration |
 
 ## 🛠️ Troubleshooting
 
@@ -125,14 +119,6 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## 🤖 Autonomous Agent Commands
-
-Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
-
-- `@faserf-hermes-agent review` — Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` — Display supported commands and capabilities.
-
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-shielddns/issues).
