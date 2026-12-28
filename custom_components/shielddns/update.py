@@ -70,10 +70,14 @@ async def async_setup_entry(
 
     stats = (coordinator.data or {}).get("stats") or {}
     version = str(stats.get("version") or stats.get("Version") or "0.0.0")
+    try:
+        supports_update_entity = AwesomeVersion(version) >= AwesomeVersion("1.6.0")
+    except Exception:
+        supports_update_entity = False
     async_add_entities(
         ShieldDNSUpdateEntity(coordinator, description, entry.entry_id)
         for description in UPDATE_ENTITIES
-        if AwesomeVersion(version) >= AwesomeVersion("1.6.0")
+        if supports_update_entity
     )
     await async_setup_self_update(hass, entry, async_add_entities)
 
