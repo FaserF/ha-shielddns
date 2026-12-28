@@ -64,16 +64,18 @@ ShieldDNS Homeassistant Integration to control your ShieldDNS instance
 | `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
 | `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `update_interval` | `options:init` | `option` | Update Interval (minutes) |
+| `auto_backup` | `options:backup_init` | `option` | Automatic Backup before Update |
+| `backup_retention_days` | `options:backup_init` | `option` | Backup retention period (days) |
 
 ## 🔌 Services & Endpoints
 
-**Home Assistant Services:** `shielddns.allow_domain`, `shielddns.block_client`, `shielddns.block_domain`, `shielddns.delete_routing_rule`, `shielddns.remove_rule`, `shielddns.set_client_alias`, `shielddns.set_domain_mapping`, `shielddns.set_routing_rule`
+**Home Assistant Services:** `shielddns.allow_domain`, `shielddns.block_client`, `shielddns.block_domain`, `shielddns.create_backup`, `shielddns.delete_routing_rule`, `shielddns.remove_rule`, `shielddns.set_client_alias`, `shielddns.set_domain_mapping`, `shielddns.set_routing_rule`
 
 ## 🔌 Integrations & Protocols
 
 | Integration | Protocol | Description |
 | :--- | :--- | :--- |
-| **ShieldDNS** | `auto-discovery` | DNS filtering & status integration |
+| **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
 ## 🛠️ Troubleshooting
 
