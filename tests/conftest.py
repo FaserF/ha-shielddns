@@ -1,6 +1,7 @@
 """conftest for shielddns tests."""
 
 import asyncio
+import contextlib
 import sys
 import uuid
 from pathlib import Path
@@ -19,24 +20,19 @@ from homeassistant.core import HomeAssistant
 # ---------------------------------------------------------------------------
 homeassistant.helpers.frame.report = lambda *args, **kwargs: None
 
-try:
+with contextlib.suppress(AttributeError):
     _frame_report_usage_patcher = patch(
         "homeassistant.helpers.frame.report_usage",
         new=MagicMock(),
     )
     _frame_report_usage_patcher.start()
-except AttributeError:
-    # report_usage doesn't exist in this version of HA
-    pass
 
-try:
+with contextlib.suppress(Exception):
     _zeroconf_usage_patcher = patch(
         "homeassistant.components.zeroconf.usage.report_usage",
         new=MagicMock(),
     )
     _zeroconf_usage_patcher.start()
-except Exception:
-    pass
 
 
 # ---------------------------------------------------------------------------
@@ -239,7 +235,7 @@ async def hass(event_loop: asyncio.AbstractEventLoop) -> Any:
 
     hass_obj.services.async_call = AsyncMock(side_effect=_async_call)
     hass_obj.services.async_register = MagicMock(
-        side_effect=lambda d, s, fn, schema=None: _services.update({(d, s): fn})
+        side_effect=lambda d, s, fn, schema=None, **_kwargs: _services.update({(d, s): fn})
     )
     hass_obj.services.async_remove = MagicMock()
     hass_obj.services.has_service = MagicMock(
