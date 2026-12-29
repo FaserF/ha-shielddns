@@ -52,7 +52,7 @@ class MockConfigEntry(ce.ConfigEntry):
         options: dict | None = None,
         **kwargs: Any,
     ) -> None:
-        init_kwargs = {
+        init_kwargs: dict[str, Any] = {
             "data": data or {},
             "domain": domain,
             "entry_id": entry_id or uuid.uuid4().hex,
