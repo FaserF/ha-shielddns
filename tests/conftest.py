@@ -18,7 +18,7 @@ from homeassistant.core import HomeAssistant
 # ---------------------------------------------------------------------------
 # Suppress frame reporting globally at import time so it never triggers
 # ---------------------------------------------------------------------------
-homeassistant.helpers.frame.report = lambda *args, **kwargs: None
+homeassistant.helpers.frame.report = lambda *args, **kwargs: None  # type: ignore[attr-defined]
 
 with contextlib.suppress(AttributeError):
     _frame_report_usage_patcher = patch(
@@ -78,7 +78,7 @@ class MockConfigEntry(ce.ConfigEntry):
     def add_to_hass(self, hass: HomeAssistant) -> None:
         """Add entry to hass."""
         if not hasattr(hass.config_entries, "_entries"):
-            hass.config_entries._entries = {}
+            hass.config_entries._entries = {}  # type: ignore[assignment]
         hass.config_entries._entries[self.entry_id] = self
 
 
@@ -119,10 +119,10 @@ async def hass(event_loop: asyncio.AbstractEventLoop) -> Any:
 
     # Minimal __init__
     hass_obj.loop = event_loop
-    hass_obj.data = {}
+    hass_obj.data = {}  # type: ignore[assignment]
     hass_obj.states = MagicMock()
     hass_obj.bus = MagicMock()
-    hass_obj.components = MagicMock()
+    hass_obj.components = MagicMock()  # type: ignore[attr-defined]
     hass_obj.config = MagicMock()
     hass_obj.config_entries = MagicMock()
     hass_obj.config_entries._entries = {}
@@ -243,7 +243,7 @@ async def hass(event_loop: asyncio.AbstractEventLoop) -> Any:
     )
 
     # async_block_till_done is a no-op in tests
-    hass_obj.async_block_till_done = AsyncMock()
+    hass_obj.async_block_till_done = AsyncMock()  # type: ignore[method-assign]
 
     # config_entries.async_setup calls real async_setup_entry
     async def _async_setup(entry_id: str) -> bool:
